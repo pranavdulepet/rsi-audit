@@ -75,6 +75,8 @@ TEMPLATE = """<!doctype html>
   button.pill:hover { border-color: #cbd5e1; color: var(--ink); }
   button.pill.active { background: var(--ink); border-color: var(--ink); color: #fff; }
   select {
+    max-width: 100%;
+    min-width: 0;
     font-family: var(--font);
     font-size: 12px;
     font-weight: 500;
@@ -85,7 +87,7 @@ TEMPLATE = """<!doctype html>
     color: var(--ink);
     cursor: pointer;
   }
-  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
   .panel-title { font-size: 12.5px; font-weight: 600; color: var(--ink); margin: 0 0 10px; }
   .legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; font-size: 11.5px; color: var(--muted); }
   .leg { display: inline-flex; align-items: center; gap: 6px; }
@@ -103,7 +105,10 @@ TEMPLATE = """<!doctype html>
   input[type="range"] { width: 180px; accent-color: var(--blue); cursor: pointer; }
   .svg-box { width: 100%; height: auto; display: block; }
   @media (max-width: 720px) {
-    .grid2 { grid-template-columns: 1fr; }
+    body { padding: 20px 10px 40px; }
+    section { padding: 12px; }
+    .grid2 { grid-template-columns: minmax(0, 1fr); }
+    input { max-width: 100%; }
   }
 </style>
 </head>
@@ -123,9 +128,10 @@ TEMPLATE = """<!doctype html>
         <button class="pill" data-tol="2">2.00 pt</button>
       </div>
     </div>
+    <p>Wins compare the evolved and original editors. Colors compare winning scores with no edit. The tolerance applies to both comparisons.</p>
     <div class="grid2">
       <div>
-        <p class="panel-title">All 45 targets by starting rank</p>
+        <p class="panel-title">45 comparisons by starting rank. Plot order breaks ties.</p>
         <svg id="godel-stack" class="svg-box" viewBox="0 0 420 175"></svg>
         <div class="legend">
           <span class="leg"><span class="sw" style="background:var(--green)"></span>Beat no edit</span>
@@ -135,7 +141,7 @@ TEMPLATE = """<!doctype html>
         </div>
       </div>
       <div>
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
           <p class="panel-title" style="margin:0;">Single model &times; benchmark</p>
           <select id="godel-select" aria-label="Select model and benchmark"></select>
         </div>
@@ -177,11 +183,12 @@ TEMPLATE = """<!doctype html>
             <input id="comp-slider" type="range" min="0" max="12" step="1" value="1">
           </div>
         </div>
+        <p>Extra ideal bits per 1,000 bytes above direct simple-first. The dashed line uses simple-first lessons with the Gemini settings.</p>
         <svg id="comp-svg" class="svg-box" viewBox="0 0 430 230"></svg>
         <div class="legend">
           <span class="leg"><span class="sw" style="background:var(--blue)"></span>Gemini 4 Neon</span>
           <span class="leg"><span class="sw" style="background:var(--coral)"></span>Qwen4-35B-A3B</span>
-          <span class="leg"><span class="sw" style="background:var(--slate)"></span>Simple-first</span>
+          <span class="leg"><span class="sw" style="background:var(--slate)"></span>Simple-first lessons</span>
         </div>
         <div class="stat-row" id="comp-stats"></div>
       </div>
@@ -193,6 +200,7 @@ TEMPLATE = """<!doctype html>
             <button class="pill" data-mode="cover">Frozen-weight lift</button>
           </div>
         </div>
+        <p>Labels count successes. The lift test uses separate panels of 256, 128 and 128 mazes, with two calls per method.</p>
         <svg id="maze-svg" class="svg-box" viewBox="0 0 430 230"></svg>
         <div class="legend" id="maze-legend"></div>
         <div class="stat-row" id="maze-stats"></div>
@@ -283,7 +291,7 @@ function renderGodelDetail() {
     const val = lo + (s / 4) * (hi - lo);
     const y = yPos(val);
     svg.appendChild(el("line", { x1: xL, x2: xR, y1: y, y2: y, stroke: "#e2e8f0", "stroke-dasharray": "3,3" }));
-    svg.appendChild(el("text", { x: xL - 6, y: y + 3.5, "text-anchor": "end", "font-size": 10, fill: "#475569" }, val.toFixed(0)));
+    svg.appendChild(el("text", { x: xL - 6, y: y + 3.5, "text-anchor": "end", "font-size": 10, fill: "#475569" }, String(val)));
   }
   const cols = [["original", "#94a3b8"], ["evolved", "#ef4444"], ["no_edit", "#2563eb"]];
   row.targets.forEach((t, g) => {
@@ -291,8 +299,8 @@ function renderGodelDetail() {
     cols.forEach(([k, fill], j) => {
       const x = cx + (j - 1) * 28 - 12;
       const y = yPos(t[k]);
-      svg.appendChild(el("rect", { x, y, width: 24, height: Math.max(1, yBot - y), rx: 3, fill }));
-      svg.appendChild(el("text", { x: x + 12, y: y - 4, "text-anchor": "middle", "font-size": 8.8, "font-weight": 600, fill: "#0f172a" }, t[k].toFixed(1)));
+      svg.appendChild(el("circle", { cx: x + 12, cy: y, r: 3.5, fill }));
+      svg.appendChild(el("text", { x: x + 12, y: y - 6, "text-anchor": "middle", "font-size": 8.8, "font-weight": 600, fill: "#0f172a" }, t[k].toFixed(1)));
     });
     svg.appendChild(el("text", { x: cx, y: 162, "text-anchor": "middle", "font-size": 11, fill: "#0f172a", "font-weight": 500 }, t.rank));
   });
@@ -454,9 +462,10 @@ function renderMaze() {
       `<span class="leg"><span class="sw" style="background:var(--green)"></span>All loops even</span>` +
       `<span class="leg"><span class="sw" style="background:var(--coral)"></span>Odd loop present</span>`;
     st.innerHTML =
-      `<div class="stat">Even loops total<strong>1,152 / 1,152</strong></div>` +
-      `<div class="stat">Odd loops (6 edges)<strong>0 / 384</strong></div>`;
+      `<div class="stat">Even loops total<strong>${m.parity.off_even + m.parity.short_even + m.parity.six_even} / ${3 * m.parity.n}</strong></div>` +
+      `<div class="stat">Odd loops (6 edges)<strong>${m.parity.six_odd} / ${m.parity.n}</strong></div>`;
   } else {
+    const total = key => Object.values(m.cover).reduce((s, row) => s + row[key], 0);
     const groups = [
       ["30n tree+6", m.cover.tree30_plus6],
       ["30n ring+5", m.cover.ring30_plus5],
@@ -476,8 +485,8 @@ function renderMaze() {
       `<span class="leg"><span class="sw" style="background:var(--blue)"></span>Random lift</span>` +
       `<span class="leg"><span class="sw" style="background:var(--green)"></span>Parity lift</span>`;
     st.innerHTML =
-      `<div class="stat">Original / Random lift<strong>5 / 512 &middot; 9 / 512</strong></div>` +
-      `<div class="stat">Parity lift (frozen)<strong>512 / 512</strong></div>`;
+      `<div class="stat">Original / Random lift<strong>${total("original")} / ${total("n")} &middot; ${total("random")} / ${total("n")}</strong></div>` +
+      `<div class="stat">Parity lift (frozen)<strong>${total("parity")} / ${total("n")}</strong></div>`;
   }
 }
 document.getElementById("maze-pills").addEventListener("click", e => {

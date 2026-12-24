@@ -32,19 +32,22 @@ def make_fig1(out_dir: Path | None = None) -> tuple[Path, Path]:
         1, 2, figsize=(7.8, 2.9), gridspec_kw={"width_ratios": [1.0, 1.38], "wspace": 0.34}
     )
 
-    # Panel (a): Kimi K3.1 Pro / Polyglot strongest target
+    # The last of two targets tied for highest starting score in this panel.
     labels = ["Original\neditor", "Evolved\neditor", "No edit"]
     vals = [ex["original"], ex["evolved"], ex["no_edit"]]
     colors = [SLATE, CORAL, BLUE]
-    bars = ax1.bar(labels, vals, width=0.56, color=colors, edgecolor="none")
-    ax1.set_ylim(68, 77.2)
+    ax1.scatter(range(3), vals, s=60, color=colors, zorder=3)
+    ax1.set_xticks(range(3), labels)
+    ax1.set_xlim(-0.55, 2.55)
+    ax1.set_ylim(70, 76.5)
+    ax1.axhline(vals[-1], color=BLUE, linestyle=":", linewidth=1)
     ax1.set_ylabel("Validation score")
-    ax1.set_title("(a) Strongest target (Polyglot)", loc="left")
+    ax1.set_title("(a) Kimi K3.1 Pro on Polyglot", loc="left")
     style_grid(ax1, "y")
-    for b, v in zip(bars, vals):
+    for j, v in enumerate(vals):
         ax1.text(
-            b.get_x() + b.get_width() / 2,
-            v + 0.25,
+            j,
+            v + 0.35,
             f"{v:.1f}",
             ha="center",
             va="bottom",
@@ -84,10 +87,12 @@ def make_fig1(out_dir: Path | None = None) -> tuple[Path, Path]:
     ax2.set_xlim(0, 15)
     ax2.set_xticks([0, 5, 10, 15])
     ax2.set_xlabel("Targets (of 15 per rank)")
-    ax2.set_title("(b) Evolved wins vs. leaving alone", loc="left")
+    ax2.set_title("(b) When the evolved editor wins", loc="left")
     style_grid(ax2, "x")
     ax2.legend(loc="upper center", bbox_to_anchor=(0.48, -0.25), ncol=2, columnspacing=1.3, handlelength=1.1)
 
+    fig.text(0.02, -0.34, "Waiting for Gödel, Fig. 4  ·  Validation means. Each panel ranks three targets. Plot order breaks ties.", fontsize=7.5, color=MUTED)
+    fig.text(0.02, -0.40, "A win beats the original editor. Colors compare wins with no edit. Both comparisons use a 0.01-point tolerance.", fontsize=7.5, color=MUTED)
     return save_figure(fig, "fig1_godel_leave_alone", out_dir)
 
 
@@ -95,7 +100,7 @@ def make_fig2(out_dir: Path | None = None) -> tuple[Path, Path]:
     f = metrics.frontier_metrics()
 
     fig, (ax1, ax2) = plt.subplots(
-        1, 2, figsize=(8.4, 3.15), gridspec_kw={"width_ratios": [1.42, 1.0], "wspace": 0.33}
+        1, 2, figsize=(9.35, 3.65), gridspec_kw={"width_ratios": [1.42, 1.0], "wspace": 0.33}
     )
 
     # Panel (a): ROADEF Glass Utilization %
@@ -113,8 +118,8 @@ def make_fig2(out_dir: Path | None = None) -> tuple[Path, Path]:
     ax1.set_title("(a) ROADEF glass cutting", loc="left")
     style_grid(ax1, "x")
     for yi, b, x in zip(y, vb, vx):
-        ax1.text(b + 1.3, yi + h / 2, f"{b:.1f}", va="center", ha="left", fontsize=7.6, color=DARK)
-        ax1.text(x + 1.3, yi - h / 2, f"{x:.1f}", va="center", ha="left", fontsize=7.6, color=DARK)
+        ax1.text(b + 1.3, yi + h / 2, f"{b:.2f}", va="center", ha="left", fontsize=7.6, color=DARK)
+        ax1.text(x + 1.3, yi - h / 2, f"{x:.2f}", va="center", ha="left", fontsize=7.6, color=DARK)
     ax1.legend(loc="upper center", bbox_to_anchor=(0.48, -0.22), ncol=2, handlelength=1.1)
 
     # Panel (b): FinScope Valuation Error % (lower is better)
@@ -128,11 +133,12 @@ def make_fig2(out_dir: Path | None = None) -> tuple[Path, Path]:
     ]
     for idx, (k, color, label) in enumerate(arms):
         vals = [f["finscope"]["astra"][k], f["finscope"]["qwen"][k]]
-        bars = ax2.bar(x + (idx - 1) * w, vals, width=w - 0.02, color=color, label=label)
-        for b, v in zip(bars, vals):
+        positions = x + (idx - 1) * w
+        ax2.scatter(positions, vals, s=45, color=color, label=label, zorder=3)
+        for pos, v in zip(positions, vals):
             ax2.text(
-                b.get_x() + b.get_width() / 2,
-                v + 0.14,
+                pos,
+                v + 0.22,
                 f"{v:.2f}",
                 ha="center",
                 va="bottom",
@@ -141,12 +147,14 @@ def make_fig2(out_dir: Path | None = None) -> tuple[Path, Path]:
                 color=DARK,
             )
     ax2.set_xticks(x, models)
-    ax2.set_ylim(16.5, 22.3)
+    ax2.set_xlim(-0.5, 1.5)
+    ax2.set_ylim(18, 22)
     ax2.set_ylabel("Valuation error (%, lower is better)")
     ax2.set_title("(b) FinScope valuation (160 firms)", loc="left")
     style_grid(ax2, "y")
     ax2.legend(loc="upper center", bbox_to_anchor=(0.48, -0.22), ncol=1, handlelength=1.1)
 
+    fig.text(0.02, -0.38, "Validation kept Astra’s first edit in the random arm. FinScope averages five histories on the same 160 firms.", fontsize=8, color=MUTED)
     return save_figure(fig, "fig2_frontier_self_revision", out_dir)
 
 
@@ -195,7 +203,7 @@ def make_fig4(out_dir: Path | None = None) -> tuple[Path, Path]:
     ax1.axhline(0, color=DARK, linewidth=0.85)
     ax1.plot(xs, c["explore"]["neon"]["teacher_excess"], "-o", color=BLUE, markersize=3.8, linewidth=1.6, label="Gemini 4 Neon")
     ax1.plot(xs, c["explore"]["qwen"]["teacher_excess"], "-s", color=CORAL, markersize=3.6, linewidth=1.6, label="Qwen4-35B-A3B")
-    ax1.plot(xs, c["explore"]["neon"]["simple_excess"], "--", color=SLATE, linewidth=1.2, label="Simple-first")
+    ax1.plot(xs, c["explore"]["neon"]["simple_excess"], "--", color=SLATE, linewidth=1.2, label="Simple-first lessons")
     ax1.set_xticks([0, 1, 3, 6, 9, 12])
     ax1.set_ylim(-5, 62)
     ax1.set_xlabel("Random examples per block (of 12)")
@@ -244,8 +252,9 @@ def make_fig4(out_dir: Path | None = None) -> tuple[Path, Path]:
             color=DARK,
         )
     ax2.text(1.5, 111.0, "Fresh-student cross", ha="center", va="top", fontsize=7.5, color=MUTED)
-    ax2.text(4.5, 111.0, "Shift", ha="center", va="top", fontsize=7.5, color=MUTED)
+    ax2.text(4.5, 111.0, "Separate model", ha="center", va="top", fontsize=7.5, color=MUTED)
 
+    fig.text(0.02, -0.14, "Zero is direct simple-first. The dashed line uses simple-first to teach a student with the Gemini settings.", fontsize=8, color=MUTED)
     return save_figure(fig, "fig4_compression_and_labels", out_dir)
 
 

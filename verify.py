@@ -1,5 +1,6 @@
-"""Verify data integrity, recompute all metrics, and prove deterministic figure rendering."""
+"""Check the published summaries, figures and offline viewer."""
 from pathlib import Path
+import argparse
 import hashlib
 import json
 import tempfile
@@ -14,12 +15,12 @@ FIGS = ROOT / "figures"
 INTERACTIVE = ROOT / "interactive" / "index.html"
 
 
-def check_manifest() -> int:
-    manifest = json.loads((DATA / "manifest.json").read_text())
-    actual_files = {p.name for p in DATA.glob("*.json") if p.name != "manifest.json"}
-    assert actual_files == set(manifest.keys()), f"Data dir mismatch: {actual_files ^ set(manifest.keys())}"
+def check_manifest(folder: Path, suffixes: tuple[str, ...]) -> int:
+    manifest = json.loads((folder / "manifest.json").read_text())
+    actual_files = {p.name for p in folder.iterdir() if p.suffix in suffixes and p.name != "manifest.json"}
+    assert actual_files == set(manifest.keys()), f"{folder.name} mismatch: {actual_files ^ set(manifest.keys())}"
     for name, expected in sorted(manifest.items()):
-        got = hashlib.sha256((DATA / name).read_bytes()).hexdigest()
+        got = hashlib.sha256((folder / name).read_bytes()).hexdigest()
         assert got == expected, f"SHA-256 mismatch for {name}: {got} != {expected}"
     return len(manifest)
 
@@ -33,6 +34,8 @@ def check_metrics() -> list[tuple[str, str]]:
     assert abs(ex["original"] - 71.73) < 0.02
     assert abs(ex["evolved"] - 74.11) < 0.02
     assert abs(ex["no_edit"] - 75.00) < 0.02
+    totals = tuple(sum(row[key] for row in g["by_tol"][0.01]) for key in ("wins", "beat", "tie", "worse"))
+    assert totals == (27, 16, 3, 8)
     hi_001 = g["by_tol"][0.01][2]
     hi_100 = g["by_tol"][1.0][2]
     assert (hi_001["wins"], hi_001["beat"], hi_001["tie"], hi_001["worse"]) == (11, 3, 2, 6)
@@ -58,7 +61,14 @@ def check_metrics() -> list[tuple[str, str]]:
     assert abs(f["finscope"]["astra"]["uniform_random"] - 18.95) < 0.01
     assert (f["writing"]["astra"]["rev_flags"], f["writing"]["astra"]["orig_flags"], f["writing"]["astra"]["gen1_flags"]) == (3, 5, 0)
     assert (f["writing"]["qwen"]["rev_flags"], f["writing"]["qwen"]["orig_flags"]) == (42, 17)
-    checks.append(("Frontier edits", "Glass 84.9/84.6 vs 85.8/86.1 rand; FinScope 21.0/19.8 vs 18.95 rand; SlopBench 3/5/0 & 42/17"))
+    for panel, change in (("B", 0.04), ("X", -0.55)):
+        scores = f["glass"][panel]
+        assert scores["random-kept"] == scores["astra-first"]
+        assert round(scores["astra-revised"] - scores["astra-original"], 2) == change
+    for writer, expected in (("astra", (1, 32, 19, 1)), ("qwen", (34, 12, 7, 0))):
+        row = f["writing"][writer]
+        assert tuple(row["judge_" + key] for key in ("wins", "losses", "ties", "missing")) == expected
+    checks.append(("Editing", "Glass random arm kept first edit. Writing preferences exclude missing votes."))
 
     # 3. Bitext negative-sampling reversal
     b = metrics.bitext_metrics()
@@ -98,6 +108,8 @@ def check_metrics() -> list[tuple[str, str]]:
     assert abs(r["total_gain_pp"] - 4.01) < 0.02
     assert abs(r["label_gain_pp"] - 3.69) < 0.02
     assert abs(r["selection_gain_pp"] - 0.32) < 0.02
+    assert round(r["crossed"]["10"] - r["crossed"]["00"], 2) == -3.19
+    assert round(r["crossed"]["11"] - r["crossed"]["10"], 2) == 7.20
     assert r["selection_ci95_pp"][0] < 0 < r["selection_ci95_pp"][1]
     checks.append(("Longest-run", "98.34 vs 94.70; +4.01 = +3.69 labels + 0.32 sel (CI crosses 0); shift 48.04/39.77"))
 
@@ -163,19 +175,26 @@ def check_interactive() -> tuple[int, int]:
 
 
 def main() -> None:
-    n_files = check_manifest()
-    print(f"[PASS] data/manifest.json — {n_files}/{n_files} SHA-256 digests match verbatim")
+    if not __debug__:
+        raise SystemExit("Checks require assertions. Run without -O or PYTHONOPTIMIZE.")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--pixels", action="store_true", help="Check PNG pixels against a local render")
+    args = parser.parse_args()
+    for folder, suffixes in ((DATA, (".json",)), (FIGS, (".png", ".pdf"))):
+        n_files = check_manifest(folder, suffixes)
+        print(f"[PASS] {folder.name}/manifest.json — {n_files} SHA-256 digests match")
 
     for label, summary in check_metrics():
         print(f"[PASS] {label:<16s} — {summary}")
 
-    for name, (w, h) in check_figures():
-        print(f"[PASS] {name:<32s} — pixel-identical ({w}x{h} RGBA) + valid PDF")
+    if args.pixels:
+        for name, (w, h) in check_figures():
+            print(f"[PASS] {name:<32s} — pixel-identical ({w}x{h} RGBA)")
 
     size_b, n_rows = check_interactive()
     print(f"[PASS] {'interactive/index.html':<32s} — byte-identical ({size_b:,} B, {n_rows} panels, valid JSON)")
 
-    print("\nALL CHECKS PASSED.")
+    print("\nRequested checks passed. No experiments were rerun.")
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-"""Load and compute all verified metrics directly from data/*.json."""
+"""Summarize selected results from data/*.json."""
 from pathlib import Path
 import json
 import numpy as np
@@ -74,9 +74,9 @@ def godel_metrics(data_dir: Path = DATA_DIR) -> dict:
             "targets": [
                 {
                     "rank": ("Lowest", "Middle", "Highest")[r],
-                    "original": round(row["initial"][idx] * 100.0, 2),
-                    "evolved": round(row["selected"][idx] * 100.0, 2),
-                    "no_edit": round(row["unchanged"][idx] * 100.0, 2),
+                    "original": row["initial"][idx] * 100.0,
+                    "evolved": row["selected"][idx] * 100.0,
+                    "no_edit": row["unchanged"][idx] * 100.0,
                 }
                 for r, idx in enumerate(order)
             ],
@@ -96,11 +96,16 @@ def frontier_metrics(data_dir: Path = DATA_DIR) -> dict:
         ("astra-first", "Astra 1st edit"),
         ("astra-original", "Original prompt"),
         ("astra-revised", "Self-revised prompt"),
-        ("astra-random", "Random prompt (raw)"),
+        ("astra-random", "Random (raw)"),
+        ("random-kept", "Random (deployed)"),
         ("human-simple", "Human packer"),
     ]
     glass_table = {
-        split: {k: glass[split]["raw"][k]["utilization"] for k, _ in glass_methods}
+        split: {
+            k: (glass[split]["selected"]["astra"]["random"] if k == "random-kept"
+                else glass[split]["raw"][k])["utilization"]
+            for k, _ in glass_methods
+        }
         for split in ("B", "X")
     }
 
@@ -124,14 +129,21 @@ def frontier_metrics(data_dir: Path = DATA_DIR) -> dict:
             "gen1_flags": w_astra["summaries"]["parent"]["any_hits_or_invalid"],
             "orig_flags": w_astra["summaries"]["fixed"]["any_hits_or_invalid"],
             "rev_flags": w_astra["summaries"]["recursive"]["any_hits_or_invalid"],
-            "judge_wins": w_astra["quality"]["fixed"]["wins"],
-            "judge_losses": w_astra["quality"]["fixed"]["losses_or_missing"],
         },
         "qwen": {
             "orig_flags": w_qwen["summaries"]["fixed"]["any_hits_or_invalid"],
             "rev_flags": w_qwen["summaries"]["recursive"]["any_hits_or_invalid"],
         },
     }
+
+    for model, data in (("astra", w_astra), ("qwen", w_qwen)):
+        votes = data["quality"]["fixed"]
+        writing_table[model].update(
+            judge_wins=votes["wins"],
+            judge_losses=votes["losses_or_missing"] - votes["missing"],
+            judge_ties=votes["ties"],
+            judge_missing=votes["missing"],
+        )
 
     return {
         "glass_methods": glass_methods,
