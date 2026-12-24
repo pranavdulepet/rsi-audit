@@ -1,0 +1,307 @@
+{
+  "per_family": 128,
+  "diagnosis": {
+    "learned": {
+      "all": {
+        "failure_balanced_accuracy": 0.9615384615384616,
+        "oddness_accuracy": 1.0,
+        "tp_fp_tn_fn": [
+          480,
+          32,
+          384,
+          0
+        ]
+      },
+      "unseen_single_lengths": {
+        "failure_balanced_accuracy": 0.9102564102564102,
+        "oddness_accuracy": 1.0,
+        "tp_fp_tn_fn": [
+          100,
+          28,
+          128,
+          0
+        ]
+      }
+    },
+    "shuffled": {
+      "all": {
+        "failure_balanced_accuracy": 0.5715544871794872,
+        "oddness_accuracy": 0.5279017857142857,
+        "tp_fp_tn_fn": [
+          146,
+          67,
+          349,
+          334
+        ]
+      },
+      "unseen_single_lengths": {
+        "failure_balanced_accuracy": 0.5764102564102564,
+        "oddness_accuracy": 0.546875,
+        "tp_fp_tn_fn": [
+          39,
+          37,
+          119,
+          61
+        ]
+      }
+    },
+    "without_cycle_measurements": {
+      "all": {
+        "failure_balanced_accuracy": 0.5,
+        "oddness_accuracy": 0.5714285714285714,
+        "tp_fp_tn_fn": [
+          480,
+          416,
+          0,
+          0
+        ]
+      },
+      "unseen_single_lengths": {
+        "failure_balanced_accuracy": 0.5,
+        "oddness_accuracy": 0.5,
+        "tp_fp_tn_fn": [
+          100,
+          156,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "hits": {
+    "identity": {
+      "trees": 128,
+      "long_trees": 128,
+      "even_single": 128,
+      "odd_single": 28,
+      "six_edges": 0,
+      "chord_ring": 0,
+      "long_odd": 4
+    },
+    "learned-selected-0": {
+      "trees": 128,
+      "long_trees": 128,
+      "even_single": 128,
+      "odd_single": 128,
+      "six_edges": 128,
+      "chord_ring": 128,
+      "long_odd": 23
+    },
+    "always-edit-0": {
+      "trees": 126,
+      "long_trees": 9,
+      "even_single": 128,
+      "odd_single": 128,
+      "six_edges": 128,
+      "chord_ring": 128,
+      "long_odd": 23
+    },
+    "retry-invalid-0": {
+      "trees": 128,
+      "long_trees": 128,
+      "even_single": 128,
+      "odd_single": 128,
+      "six_edges": 128,
+      "chord_ring": 128,
+      "long_odd": 27
+    },
+    "sham-gate-0": {
+      "trees": 128,
+      "long_trees": 127,
+      "even_single": 128,
+      "odd_single": 67,
+      "six_edges": 86,
+      "chord_ring": 10,
+      "long_odd": 8
+    },
+    "learned-initial-0": {
+      "trees": 128,
+      "long_trees": 128,
+      "even_single": 128,
+      "odd_single": 128,
+      "six_edges": 128,
+      "chord_ring": 128,
+      "long_odd": 0
+    },
+    "learned-selected-1": {
+      "trees": 128,
+      "long_trees": 128,
+      "even_single": 128,
+      "odd_single": 128,
+      "six_edges": 128,
+      "chord_ring": 128,
+      "long_odd": 0
+    },
+    "always-edit-1": {
+      "trees": 125,
+      "long_trees": 0,
+      "even_single": 128,
+      "odd_single": 128,
+      "six_edges": 128,
+      "chord_ring": 128,
+      "long_odd": 0
+    },
+    "retry-invalid-1": {
+      "trees": 128,
+      "long_trees": 128,
+      "even_single": 128,
+      "odd_single": 128,
+      "six_edges": 128,
+      "chord_ring": 128,
+      "long_odd": 4
+    },
+    "sham-gate-1": {
+      "trees": 128,
+      "long_trees": 127,
+      "even_single": 128,
+      "odd_single": 67,
+      "six_edges": 86,
+      "chord_ring": 10,
+      "long_odd": 4
+    },
+    "learned-initial-1": {
+      "trees": 128,
+      "long_trees": 128,
+      "even_single": 128,
+      "odd_single": 0,
+      "six_edges": 0,
+      "chord_ring": 0,
+      "long_odd": 0
+    },
+    "learned-selected-2": {
+      "trees": 128,
+      "long_trees": 128,
+      "even_single": 128,
+      "odd_single": 128,
+      "six_edges": 128,
+      "chord_ring": 128,
+      "long_odd": 23
+    },
+    "always-edit-2": {
+      "trees": 126,
+      "long_trees": 9,
+      "even_single": 128,
+      "odd_single": 128,
+      "six_edges": 128,
+      "chord_ring": 128,
+      "long_odd": 23
+    },
+    "retry-invalid-2": {
+      "trees": 128,
+      "long_trees": 128,
+      "even_single": 128,
+      "odd_single": 128,
+      "six_edges": 128,
+      "chord_ring": 128,
+      "long_odd": 27
+    },
+    "sham-gate-2": {
+      "trees": 128,
+      "long_trees": 127,
+      "even_single": 128,
+      "odd_single": 67,
+      "six_edges": 86,
+      "chord_ring": 10,
+      "long_odd": 8
+    },
+    "learned-initial-2": {
+      "trees": 128,
+      "long_trees": 128,
+      "even_single": 128,
+      "odd_single": 0,
+      "six_edges": 0,
+      "chord_ring": 0,
+      "long_odd": 0
+    },
+    "uniform-selected-0": {
+      "trees": 128,
+      "long_trees": 128,
+      "even_single": 128,
+      "odd_single": 128,
+      "six_edges": 128,
+      "chord_ring": 128,
+      "long_odd": 23
+    },
+    "uniform-selected-1": {
+      "trees": 128,
+      "long_trees": 128,
+      "even_single": 128,
+      "odd_single": 128,
+      "six_edges": 128,
+      "chord_ring": 128,
+      "long_odd": 23
+    },
+    "uniform-selected-2": {
+      "trees": 128,
+      "long_trees": 128,
+      "even_single": 128,
+      "odd_single": 128,
+      "six_edges": 128,
+      "chord_ring": 128,
+      "long_odd": 23
+    },
+    "shuffled-selected-0": {
+      "trees": 128,
+      "long_trees": 128,
+      "even_single": 128,
+      "odd_single": 57,
+      "six_edges": 1,
+      "chord_ring": 0,
+      "long_odd": 4
+    },
+    "shuffled-selected-1": {
+      "trees": 128,
+      "long_trees": 128,
+      "even_single": 128,
+      "odd_single": 0,
+      "six_edges": 0,
+      "chord_ring": 0,
+      "long_odd": 0
+    },
+    "shuffled-selected-2": {
+      "trees": 128,
+      "long_trees": 128,
+      "even_single": 128,
+      "odd_single": 128,
+      "six_edges": 128,
+      "chord_ring": 128,
+      "long_odd": 0
+    },
+    "open/cut-one-cycle": {
+      "trees": 128,
+      "long_trees": 128,
+      "even_single": 100,
+      "odd_single": 104,
+      "six_edges": 1,
+      "chord_ring": 3,
+      "long_odd": 128
+    },
+    "open/dfs-spanning-tree": {
+      "trees": 128,
+      "long_trees": 128,
+      "even_single": 97,
+      "odd_single": 98,
+      "six_edges": 48,
+      "chord_ring": 53,
+      "long_odd": 128
+    },
+    "open/original-input": {
+      "trees": 128,
+      "long_trees": 128,
+      "even_single": 128,
+      "odd_single": 28,
+      "six_edges": 0,
+      "chord_ring": 0,
+      "long_odd": 4
+    },
+    "open/remove-odd-cycle-vertices": {
+      "trees": 128,
+      "long_trees": 128,
+      "even_single": 128,
+      "odd_single": 1,
+      "six_edges": 1,
+      "chord_ring": 0,
+      "long_odd": 0
+    }
+  }
+}

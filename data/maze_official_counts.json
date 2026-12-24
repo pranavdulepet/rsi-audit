@@ -1,0 +1,965 @@
+{
+  "41": {
+    "30/1": {
+      "n": 1024,
+      "hits": {
+        "base": 1024,
+        "refreshed": 1024,
+        "frozen": 1024,
+        "replay": 1024,
+        "ensemble": 1024
+      },
+      "input_target_hash": "7eb783cbeb8f23a7f000d64cdd3c41e1f09370051895043d45a41b634a318f73"
+    },
+    "30/2": {
+      "n": 1024,
+      "hits": {
+        "base": 1024,
+        "refreshed": 1024,
+        "frozen": 1024,
+        "replay": 1024,
+        "ensemble": 1024
+      },
+      "input_target_hash": "d76aa4452b9022e47760446d7e32ef6d3066ab202f4b628ca706fdce5361847a"
+    },
+    "30/3": {
+      "n": 1024,
+      "hits": {
+        "base": 1024,
+        "refreshed": 1024,
+        "frozen": 1024,
+        "replay": 1024,
+        "ensemble": 1024
+      },
+      "input_target_hash": "e90e13ee043801bae818637bfc6f456b4d034e4228f352924b3e52baafa8b4c9"
+    },
+    "30/4": {
+      "n": 1024,
+      "hits": {
+        "base": 1024,
+        "refreshed": 1024,
+        "frozen": 1024,
+        "replay": 1024,
+        "ensemble": 1024
+      },
+      "input_target_hash": "ec93e2c05203597d22e54edf26dae7c07c60ab0560b91343c688e478e323e291"
+    },
+    "30/5": {
+      "n": 1024,
+      "hits": {
+        "base": 1024,
+        "refreshed": 1024,
+        "frozen": 1024,
+        "replay": 1024,
+        "ensemble": 1024
+      },
+      "input_target_hash": "7a8c39e030151d6d03da081f75c9d3150d04e160b992b8ab1f3017a79ce14e0d"
+    },
+    "30/6": {
+      "n": 1024,
+      "hits": {
+        "base": 1024,
+        "refreshed": 1024,
+        "frozen": 1024,
+        "replay": 1024,
+        "ensemble": 1024
+      },
+      "input_target_hash": "6ae16d153c456f4189ec49a20fb89b8d0271f5e251023d3970d8aa5395ca3580"
+    },
+    "30/7": {
+      "n": 1024,
+      "hits": {
+        "base": 1024,
+        "refreshed": 1024,
+        "frozen": 1024,
+        "replay": 1024,
+        "ensemble": 1024
+      },
+      "input_target_hash": "d4f485b413bb3b31be51e7bfc3335b1e7a7f119e6b04af8e81c27090e4146b28"
+    },
+    "30/8": {
+      "n": 1024,
+      "hits": {
+        "base": 1024,
+        "refreshed": 1024,
+        "frozen": 1024,
+        "replay": 1024,
+        "ensemble": 1024
+      },
+      "input_target_hash": "d853781829cabe249b9654fd5df8226973320a50390f4b92b54a6f7676751415"
+    },
+    "30/9": {
+      "n": 1024,
+      "hits": {
+        "base": 1024,
+        "refreshed": 1024,
+        "frozen": 1024,
+        "replay": 1024,
+        "ensemble": 1024
+      },
+      "input_target_hash": "a1e87b425d5f434ab5fea1677a9ba3146eb4f117baea6a517fe5e5db66d442bb"
+    },
+    "30/10": {
+      "n": 1024,
+      "hits": {
+        "base": 978,
+        "refreshed": 1024,
+        "frozen": 1024,
+        "replay": 1023,
+        "ensemble": 1024
+      },
+      "input_target_hash": "e2afa7e9c2caea2d244a5eb2d0e755cdf51eb503f554c3db54ead93d370dbef9"
+    },
+    "30/11": {
+      "n": 1024,
+      "hits": {
+        "base": 703,
+        "refreshed": 1024,
+        "frozen": 1024,
+        "replay": 593,
+        "ensemble": 1024
+      },
+      "input_target_hash": "3c7570a28923e4c27067de1afeab269fdc56e69a2de8ca18a421f58222cdb13d"
+    },
+    "30/12": {
+      "n": 1024,
+      "hits": {
+        "base": 357,
+        "refreshed": 1024,
+        "frozen": 1024,
+        "replay": 46,
+        "ensemble": 1024
+      },
+      "input_target_hash": "c8a81037caec637201b3c7b61b7d95e31b5b5e31e9fb4f49f7ffbccd217d3a27"
+    },
+    "30/13": {
+      "n": 1024,
+      "hits": {
+        "base": 105,
+        "refreshed": 1024,
+        "frozen": 952,
+        "replay": 2,
+        "ensemble": 1024
+      },
+      "input_target_hash": "ce5c2fac94945ca59f919434eed4bda66943e43c506bb195534b4f8fd6c19fae"
+    },
+    "30/14": {
+      "n": 1024,
+      "hits": {
+        "base": 33,
+        "refreshed": 1024,
+        "frozen": 424,
+        "replay": 0,
+        "ensemble": 1024
+      },
+      "input_target_hash": "f1f1de981acbca91e2f63565098b80e9015d052c608d8902e41b61c4d92e420f"
+    },
+    "30/15": {
+      "n": 1024,
+      "hits": {
+        "base": 6,
+        "refreshed": 1024,
+        "frozen": 140,
+        "replay": 0,
+        "ensemble": 1024
+      },
+      "input_target_hash": "4134088225cf92044dc0740d8d12df81d7f0ad0ae95bb52114d2b7a5bfef7217"
+    },
+    "30/16": {
+      "n": 1024,
+      "hits": {
+        "base": 0,
+        "refreshed": 1024,
+        "frozen": 36,
+        "replay": 0,
+        "ensemble": 1024
+      },
+      "input_target_hash": "7ddf6fcc7688999925e8d71778ec1177db9c17f80632340b927507b58c7f5045"
+    },
+    "30/17": {
+      "n": 1024,
+      "hits": {
+        "base": 0,
+        "refreshed": 1024,
+        "frozen": 9,
+        "replay": 0,
+        "ensemble": 1024
+      },
+      "input_target_hash": "c968e8883b061688e3e1acbbd33f057cce1a7b0825fbecde6fd75f1d3b557449"
+    },
+    "30/18": {
+      "n": 1024,
+      "hits": {
+        "base": 0,
+        "refreshed": 1024,
+        "frozen": 3,
+        "replay": 0,
+        "ensemble": 1024
+      },
+      "input_target_hash": "481c80fa5e2731eaf13eb9373d209316364f1c1fa7f18e5768a4dc13ebb69d1f"
+    },
+    "30/19": {
+      "n": 1024,
+      "hits": {
+        "base": 0,
+        "refreshed": 1024,
+        "frozen": 0,
+        "replay": 0,
+        "ensemble": 1024
+      },
+      "input_target_hash": "a42fa37dfc56b48417f244ee8949d41d17ca711be833153860c054cc9c018300"
+    },
+    "30/20": {
+      "n": 1024,
+      "hits": {
+        "base": 0,
+        "refreshed": 1024,
+        "frozen": 0,
+        "replay": 0,
+        "ensemble": 1024
+      },
+      "input_target_hash": "474df1ef93be075899637a29ebadc530583aee1985ffab26d7e543fb6cec9c59"
+    },
+    "30/21": {
+      "n": 1024,
+      "hits": {
+        "base": 0,
+        "refreshed": 1024,
+        "frozen": 0,
+        "replay": 0,
+        "ensemble": 1024
+      },
+      "input_target_hash": "393dc87a32c53da89bfe8bfc24180cdf2713a862e746bb76befaab5e7e5da4ef"
+    },
+    "30/22": {
+      "n": 1024,
+      "hits": {
+        "base": 0,
+        "refreshed": 1024,
+        "frozen": 0,
+        "replay": 0,
+        "ensemble": 1024
+      },
+      "input_target_hash": "dd4d7aa97fb0e8272d63b60c3e6f7072f7ebc7bdd44bc5e7611f188a4d9b1fa8"
+    },
+    "30/23": {
+      "n": 1024,
+      "hits": {
+        "base": 0,
+        "refreshed": 1024,
+        "frozen": 0,
+        "replay": 0,
+        "ensemble": 1024
+      },
+      "input_target_hash": "0f2aa9181c5cc6ec986df6ebd1756564c77a584a3ced70a8a56af3e17ac590a1"
+    },
+    "30/24": {
+      "n": 1024,
+      "hits": {
+        "base": 0,
+        "refreshed": 1024,
+        "frozen": 0,
+        "replay": 0,
+        "ensemble": 1024
+      },
+      "input_target_hash": "ff42bf06e71e87f6d4b9e75a5e3c4981ffe0c8f4a223aa9abdecb0e4616536fd"
+    },
+    "30/25": {
+      "n": 1024,
+      "hits": {
+        "base": 0,
+        "refreshed": 1024,
+        "frozen": 0,
+        "replay": 0,
+        "ensemble": 1024
+      },
+      "input_target_hash": "0fa14c09290c5215c9e40a5ee871ce07c45dca78bd2b3104c227664968b7de87"
+    },
+    "30/26": {
+      "n": 1024,
+      "hits": {
+        "base": 0,
+        "refreshed": 1024,
+        "frozen": 0,
+        "replay": 0,
+        "ensemble": 1024
+      },
+      "input_target_hash": "5c3d3c7a5123f11247906336947a3171357a13b508067e77bfd1ab4a1672fa5a"
+    },
+    "30/27": {
+      "n": 1024,
+      "hits": {
+        "base": 0,
+        "refreshed": 1024,
+        "frozen": 0,
+        "replay": 0,
+        "ensemble": 1024
+      },
+      "input_target_hash": "5a4402da59bc9270207bc5dfd12033fb2e3a6a02f13a21318c972315ebeb6403"
+    },
+    "30/28": {
+      "n": 1024,
+      "hits": {
+        "base": 0,
+        "refreshed": 1024,
+        "frozen": 0,
+        "replay": 0,
+        "ensemble": 1024
+      },
+      "input_target_hash": "256677279eae677c5fc360d6ad2352f60b7da6199a0e69ad3eac67df39054cd5"
+    },
+    "30/29": {
+      "n": 1024,
+      "hits": {
+        "base": 0,
+        "refreshed": 1024,
+        "frozen": 0,
+        "replay": 0,
+        "ensemble": 1024
+      },
+      "input_target_hash": "915f74e33102b6226eca2f56e709c0ee3cf994ff8cbcc917eb3e347131d8fada"
+    }
+  },
+  "42": {
+    "30/1": {
+      "n": 1024,
+      "hits": {
+        "base": 1024,
+        "refreshed": 1024,
+        "frozen": 1024,
+        "replay": 1024,
+        "ensemble": 1024
+      },
+      "input_target_hash": "f6b5d6344933a15da13954a4e72d835642b04c576e119ff6874138c4d0afc3b6"
+    },
+    "30/2": {
+      "n": 1024,
+      "hits": {
+        "base": 1024,
+        "refreshed": 1024,
+        "frozen": 1024,
+        "replay": 1024,
+        "ensemble": 1024
+      },
+      "input_target_hash": "013379cebaaa3eca9b1177021f06cb383781be29c6c4e114f42c7106579729ea"
+    },
+    "30/3": {
+      "n": 1024,
+      "hits": {
+        "base": 1024,
+        "refreshed": 1024,
+        "frozen": 1024,
+        "replay": 1024,
+        "ensemble": 1024
+      },
+      "input_target_hash": "af0ef88cabc34adee0be9354f44e858558d7bfaf9d00f3ba350d2e7ac298f83d"
+    },
+    "30/4": {
+      "n": 1024,
+      "hits": {
+        "base": 1024,
+        "refreshed": 1024,
+        "frozen": 1024,
+        "replay": 1024,
+        "ensemble": 1024
+      },
+      "input_target_hash": "f983c5f8162ad4c494a2fe93856ec286be81765b501ec82a882e67c771629146"
+    },
+    "30/5": {
+      "n": 1024,
+      "hits": {
+        "base": 1024,
+        "refreshed": 1024,
+        "frozen": 1024,
+        "replay": 1024,
+        "ensemble": 1024
+      },
+      "input_target_hash": "29486efd3bb8a646b54ae583c633ff343c813f1cc06200608962d1bff336b082"
+    },
+    "30/6": {
+      "n": 1024,
+      "hits": {
+        "base": 1024,
+        "refreshed": 1024,
+        "frozen": 1024,
+        "replay": 1024,
+        "ensemble": 1024
+      },
+      "input_target_hash": "824aa5399dd834bcd947df8bc1f44ffdc56ad1ef3d0c80d2751446c5151d6521"
+    },
+    "30/7": {
+      "n": 1024,
+      "hits": {
+        "base": 1024,
+        "refreshed": 1024,
+        "frozen": 1024,
+        "replay": 1024,
+        "ensemble": 1024
+      },
+      "input_target_hash": "56db41150333481d9b176f757cc7fe51632648555f5d04400f019484171b8448"
+    },
+    "30/8": {
+      "n": 1024,
+      "hits": {
+        "base": 1024,
+        "refreshed": 1024,
+        "frozen": 1024,
+        "replay": 1024,
+        "ensemble": 1024
+      },
+      "input_target_hash": "4a959883986c72b34f76fecf928fdbc3d637c47072623b155667ebd95514fca6"
+    },
+    "30/9": {
+      "n": 1024,
+      "hits": {
+        "base": 1022,
+        "refreshed": 1024,
+        "frozen": 1024,
+        "replay": 1024,
+        "ensemble": 1024
+      },
+      "input_target_hash": "d024b6d349e2470763405ef0f5edcbf19ef7bce9a204d78e8ecf016372ef741b"
+    },
+    "30/10": {
+      "n": 1024,
+      "hits": {
+        "base": 1015,
+        "refreshed": 1024,
+        "frozen": 1024,
+        "replay": 1024,
+        "ensemble": 1024
+      },
+      "input_target_hash": "98b5dcd0aa71a3c924b0d2f12ddc445999a5580cf4e1b999518d00757e277ec0"
+    },
+    "30/11": {
+      "n": 1024,
+      "hits": {
+        "base": 918,
+        "refreshed": 1024,
+        "frozen": 1024,
+        "replay": 928,
+        "ensemble": 1024
+      },
+      "input_target_hash": "70e633fb6d0752c9024a96beb55c0f0b7071cad98cb04d7e208bca6be7b3f137"
+    },
+    "30/12": {
+      "n": 1024,
+      "hits": {
+        "base": 645,
+        "refreshed": 1024,
+        "frozen": 1024,
+        "replay": 276,
+        "ensemble": 1024
+      },
+      "input_target_hash": "197df77f6ac67e22ffed165f2c30d2ad57aeaa3b9667322e017d0a930c2ca271"
+    },
+    "30/13": {
+      "n": 1024,
+      "hits": {
+        "base": 303,
+        "refreshed": 1024,
+        "frozen": 1024,
+        "replay": 21,
+        "ensemble": 1024
+      },
+      "input_target_hash": "681656ae0ed3780603110141868f886daf893fb595bb9621bf384608b0c26896"
+    },
+    "30/14": {
+      "n": 1024,
+      "hits": {
+        "base": 117,
+        "refreshed": 1024,
+        "frozen": 1024,
+        "replay": 1,
+        "ensemble": 1024
+      },
+      "input_target_hash": "bc9fcd4f612e36dc891f0f987807dd4623bbcc69e1e316e3113cd944234fa257"
+    },
+    "30/15": {
+      "n": 1024,
+      "hits": {
+        "base": 16,
+        "refreshed": 1024,
+        "frozen": 1023,
+        "replay": 0,
+        "ensemble": 1024
+      },
+      "input_target_hash": "df8f03d445e2a7e537461c0e8e98f3e5df5c7b3446bf54d2af0adba66f7cc030"
+    },
+    "30/16": {
+      "n": 1024,
+      "hits": {
+        "base": 5,
+        "refreshed": 1024,
+        "frozen": 931,
+        "replay": 0,
+        "ensemble": 1024
+      },
+      "input_target_hash": "eaa3190b98c96855c965a4a12f12413cd41acb8e45ecd449b044e4dfdba076e3"
+    },
+    "30/17": {
+      "n": 1024,
+      "hits": {
+        "base": 0,
+        "refreshed": 1024,
+        "frozen": 436,
+        "replay": 0,
+        "ensemble": 1024
+      },
+      "input_target_hash": "e34fe7d2d21a96c88a9c185f9de131debc0d7e295a8ff65679cd696a88410a29"
+    },
+    "30/18": {
+      "n": 1024,
+      "hits": {
+        "base": 0,
+        "refreshed": 1024,
+        "frozen": 119,
+        "replay": 0,
+        "ensemble": 1024
+      },
+      "input_target_hash": "95a2f00ff504bd296ff98f59d846cc4feb68dcee8a4f9e9a086eaa149f631215"
+    },
+    "30/19": {
+      "n": 1024,
+      "hits": {
+        "base": 0,
+        "refreshed": 1024,
+        "frozen": 29,
+        "replay": 0,
+        "ensemble": 1024
+      },
+      "input_target_hash": "da6f40e6582288db249c622da519d32ae596d6a9afc60eb9a06632b5078984ac"
+    },
+    "30/20": {
+      "n": 1024,
+      "hits": {
+        "base": 0,
+        "refreshed": 1024,
+        "frozen": 2,
+        "replay": 0,
+        "ensemble": 1024
+      },
+      "input_target_hash": "5f00a2e5c1879477357c51f05ef323c07ad4929520732ebb0c937d3975e59807"
+    },
+    "30/21": {
+      "n": 1024,
+      "hits": {
+        "base": 0,
+        "refreshed": 1023,
+        "frozen": 0,
+        "replay": 0,
+        "ensemble": 1024
+      },
+      "input_target_hash": "dcf0143d73c7b3ccd40f41985eeca109b1fb2c411a0636a40685eb12d9391212"
+    },
+    "30/22": {
+      "n": 1024,
+      "hits": {
+        "base": 0,
+        "refreshed": 1024,
+        "frozen": 0,
+        "replay": 0,
+        "ensemble": 1024
+      },
+      "input_target_hash": "1b47512b567b2066af75b28d75438b2a1e21ef5eb8ed267cad75518824ecd569"
+    },
+    "30/23": {
+      "n": 1024,
+      "hits": {
+        "base": 0,
+        "refreshed": 1024,
+        "frozen": 0,
+        "replay": 0,
+        "ensemble": 1024
+      },
+      "input_target_hash": "4e5de2c40bd77d25561d4711e431c9389c2d7064212d15c5737ae06300a3ace7"
+    },
+    "30/24": {
+      "n": 1024,
+      "hits": {
+        "base": 0,
+        "refreshed": 1023,
+        "frozen": 0,
+        "replay": 0,
+        "ensemble": 1024
+      },
+      "input_target_hash": "447bad029d9403c87f3d12ffc2abdb4de49d01b0433ff9efdbf58b9e718b15c1"
+    },
+    "30/25": {
+      "n": 1024,
+      "hits": {
+        "base": 0,
+        "refreshed": 1023,
+        "frozen": 0,
+        "replay": 0,
+        "ensemble": 1024
+      },
+      "input_target_hash": "19be3ff718817e4179486d3fb1f692907ad3d56d5296ef96e1ec3f0cbbd8ada6"
+    },
+    "30/26": {
+      "n": 1024,
+      "hits": {
+        "base": 0,
+        "refreshed": 1024,
+        "frozen": 0,
+        "replay": 0,
+        "ensemble": 1024
+      },
+      "input_target_hash": "3693976dff2ad08e99bae3fe86cc202f1ae979930f0df143b0be9a0b6419a3b4"
+    },
+    "30/27": {
+      "n": 1024,
+      "hits": {
+        "base": 0,
+        "refreshed": 1024,
+        "frozen": 0,
+        "replay": 0,
+        "ensemble": 1024
+      },
+      "input_target_hash": "fedca00858b7f261868450d9e690f0d44570f14cf96b68e6dbd9bcd9b10584a1"
+    },
+    "30/28": {
+      "n": 1024,
+      "hits": {
+        "base": 0,
+        "refreshed": 1024,
+        "frozen": 0,
+        "replay": 0,
+        "ensemble": 1024
+      },
+      "input_target_hash": "767a95d46efc90de424f580d292d8c85c5be753c0ad15e72e40ac98d1a72f96e"
+    },
+    "30/29": {
+      "n": 1024,
+      "hits": {
+        "base": 0,
+        "refreshed": 1024,
+        "frozen": 0,
+        "replay": 0,
+        "ensemble": 1024
+      },
+      "input_target_hash": "9fd245a281f90a018d9865be2daf7edc1f4cf13f626ffb57894cdb8baca7a505"
+    }
+  },
+  "43": {
+    "30/1": {
+      "n": 1024,
+      "hits": {
+        "base": 1024,
+        "refreshed": 1024,
+        "frozen": 1024,
+        "replay": 1024,
+        "ensemble": 1024
+      },
+      "input_target_hash": "48715f375fbc8f7e6d342eb5f7f77956c53da40083c16facf85669137073ab30"
+    },
+    "30/2": {
+      "n": 1024,
+      "hits": {
+        "base": 1024,
+        "refreshed": 1024,
+        "frozen": 1024,
+        "replay": 1024,
+        "ensemble": 1024
+      },
+      "input_target_hash": "fbb9d359a35c7ac54c5e60d7a5872f7e0b42892fe53de250b30cc10c5b3c981e"
+    },
+    "30/3": {
+      "n": 1024,
+      "hits": {
+        "base": 1024,
+        "refreshed": 1024,
+        "frozen": 1024,
+        "replay": 1024,
+        "ensemble": 1024
+      },
+      "input_target_hash": "6f5509e1c723107a93468c8457775c7b0967f644f298e8d7685fe4c9397220d2"
+    },
+    "30/4": {
+      "n": 1024,
+      "hits": {
+        "base": 1024,
+        "refreshed": 1024,
+        "frozen": 1024,
+        "replay": 1024,
+        "ensemble": 1024
+      },
+      "input_target_hash": "f1ac585723b7b378e2019d7e36d286e48873d12639e6055245956457b46d27af"
+    },
+    "30/5": {
+      "n": 1024,
+      "hits": {
+        "base": 1024,
+        "refreshed": 1024,
+        "frozen": 1024,
+        "replay": 1024,
+        "ensemble": 1024
+      },
+      "input_target_hash": "048f1a252e8adddf11d99c282f88a39ddb058d160be0593b6d6f26be7847fee3"
+    },
+    "30/6": {
+      "n": 1024,
+      "hits": {
+        "base": 1024,
+        "refreshed": 1024,
+        "frozen": 1024,
+        "replay": 1024,
+        "ensemble": 1024
+      },
+      "input_target_hash": "e01fe1ebfff9cf30e492827aea7b1bea85ba04a2b0e2a30767ccaa90ee42e194"
+    },
+    "30/7": {
+      "n": 1024,
+      "hits": {
+        "base": 1024,
+        "refreshed": 1024,
+        "frozen": 1024,
+        "replay": 1024,
+        "ensemble": 1024
+      },
+      "input_target_hash": "18dca17e0152e5566d70bda65f23d71394b760b006be6a82ac7ccf4db45267b6"
+    },
+    "30/8": {
+      "n": 1024,
+      "hits": {
+        "base": 1024,
+        "refreshed": 1024,
+        "frozen": 1024,
+        "replay": 1024,
+        "ensemble": 1024
+      },
+      "input_target_hash": "853053338f0ef720adf0687802f869c9d90979da4762156d63f90a2b585f4e1c"
+    },
+    "30/9": {
+      "n": 1024,
+      "hits": {
+        "base": 1020,
+        "refreshed": 1024,
+        "frozen": 1024,
+        "replay": 1024,
+        "ensemble": 1024
+      },
+      "input_target_hash": "39fe46742a8373abbc19ffdac7947a19576d7a01e2e4df3a3706584761d03f91"
+    },
+    "30/10": {
+      "n": 1024,
+      "hits": {
+        "base": 996,
+        "refreshed": 1024,
+        "frozen": 1024,
+        "replay": 1024,
+        "ensemble": 1024
+      },
+      "input_target_hash": "11ad72d85baa94e1d682b05618e503d279e8caace794d908edd682aa8d037eb3"
+    },
+    "30/11": {
+      "n": 1024,
+      "hits": {
+        "base": 910,
+        "refreshed": 1024,
+        "frozen": 1024,
+        "replay": 1006,
+        "ensemble": 1024
+      },
+      "input_target_hash": "194983716093ebf76d4335f74ba67f08a6e69e753b76102dc1e9105a511acd32"
+    },
+    "30/12": {
+      "n": 1024,
+      "hits": {
+        "base": 803,
+        "refreshed": 1024,
+        "frozen": 1024,
+        "replay": 922,
+        "ensemble": 1024
+      },
+      "input_target_hash": "aa2989e6282824dd7696f7375366f21b720cdcd80f5a1b6e8485c0065da327f0"
+    },
+    "30/13": {
+      "n": 1024,
+      "hits": {
+        "base": 562,
+        "refreshed": 1024,
+        "frozen": 1024,
+        "replay": 628,
+        "ensemble": 1024
+      },
+      "input_target_hash": "e593bdb6bf4b942a883f71d605ab48a65fea93d3425e2fdb7fa76c2e1276e485"
+    },
+    "30/14": {
+      "n": 1024,
+      "hits": {
+        "base": 377,
+        "refreshed": 1024,
+        "frozen": 1024,
+        "replay": 402,
+        "ensemble": 1024
+      },
+      "input_target_hash": "797e25d1e7206bf2b5b3c3e3177f436cefe2cd887b830951ad4370d3c8da6445"
+    },
+    "30/15": {
+      "n": 1024,
+      "hits": {
+        "base": 203,
+        "refreshed": 1024,
+        "frozen": 1024,
+        "replay": 185,
+        "ensemble": 1024
+      },
+      "input_target_hash": "e0a17bd9a9a468d16dad00ed66de5705d9c2d79d6ed8d0d46789462e232cc702"
+    },
+    "30/16": {
+      "n": 1024,
+      "hits": {
+        "base": 127,
+        "refreshed": 1024,
+        "frozen": 1023,
+        "replay": 97,
+        "ensemble": 1024
+      },
+      "input_target_hash": "7896f4c27f62021b6797491319d0c0175b81f63f2ac4a64676647d8667456cd4"
+    },
+    "30/17": {
+      "n": 1024,
+      "hits": {
+        "base": 58,
+        "refreshed": 1024,
+        "frozen": 1021,
+        "replay": 20,
+        "ensemble": 1024
+      },
+      "input_target_hash": "a77394bc5e5de79e61fa1f9e14eaadeb2decd07edbf0c3e8fcc16837016be1c6"
+    },
+    "30/18": {
+      "n": 1024,
+      "hits": {
+        "base": 15,
+        "refreshed": 1024,
+        "frozen": 1016,
+        "replay": 4,
+        "ensemble": 1024
+      },
+      "input_target_hash": "9a9387a53666fd4a0a3a9621ae818e99b222786ccb7dedf25c3dbda07002b2e9"
+    },
+    "30/19": {
+      "n": 1024,
+      "hits": {
+        "base": 7,
+        "refreshed": 1024,
+        "frozen": 926,
+        "replay": 0,
+        "ensemble": 1024
+      },
+      "input_target_hash": "d46773c6bc097d8728e5a46028c59914711422407084ace530475d77d0deda76"
+    },
+    "30/20": {
+      "n": 1024,
+      "hits": {
+        "base": 1,
+        "refreshed": 1024,
+        "frozen": 858,
+        "replay": 0,
+        "ensemble": 1024
+      },
+      "input_target_hash": "31a62a8c7649703ee072b2f11f92a0c589bc5529a8b114b266aeb116f448ddcf"
+    },
+    "30/21": {
+      "n": 1024,
+      "hits": {
+        "base": 0,
+        "refreshed": 1024,
+        "frozen": 666,
+        "replay": 0,
+        "ensemble": 1024
+      },
+      "input_target_hash": "6c9773f92e6b4ae573b49e1462af1401acfc793a55f70c1ea76d5e87d2fa237f"
+    },
+    "30/22": {
+      "n": 1024,
+      "hits": {
+        "base": 0,
+        "refreshed": 1024,
+        "frozen": 510,
+        "replay": 0,
+        "ensemble": 1024
+      },
+      "input_target_hash": "1a6a113934048b46a5222427ff8a49a43a6c4f77c51a5366056bd96d802e5fe0"
+    },
+    "30/23": {
+      "n": 1024,
+      "hits": {
+        "base": 0,
+        "refreshed": 1024,
+        "frozen": 412,
+        "replay": 0,
+        "ensemble": 1024
+      },
+      "input_target_hash": "4fab8f8ba18d5d2f9f0df00c8b30c2086005f85ef06a3fe80a4493216185fa94"
+    },
+    "30/24": {
+      "n": 1024,
+      "hits": {
+        "base": 0,
+        "refreshed": 1024,
+        "frozen": 307,
+        "replay": 0,
+        "ensemble": 1024
+      },
+      "input_target_hash": "4080377f6e775f7013853556f53f38fa8d910a0755330eaabb62977358334a28"
+    },
+    "30/25": {
+      "n": 1024,
+      "hits": {
+        "base": 0,
+        "refreshed": 1024,
+        "frozen": 207,
+        "replay": 0,
+        "ensemble": 1024
+      },
+      "input_target_hash": "a374b0d46048d33329af478c57c7c55eb74a6d64b8c6fe17a2974cd751ccc09d"
+    },
+    "30/26": {
+      "n": 1024,
+      "hits": {
+        "base": 0,
+        "refreshed": 1024,
+        "frozen": 131,
+        "replay": 0,
+        "ensemble": 1024
+      },
+      "input_target_hash": "c52423acc86e238db4c0eb5389d033c8090e3f46d490b11bacc4b4755e0899f9"
+    },
+    "30/27": {
+      "n": 1024,
+      "hits": {
+        "base": 0,
+        "refreshed": 1024,
+        "frozen": 53,
+        "replay": 0,
+        "ensemble": 1024
+      },
+      "input_target_hash": "8cc4572c19972363d2abfb9684d9b80abaf907920ce02efa149f36efb21ebb7a"
+    },
+    "30/28": {
+      "n": 1024,
+      "hits": {
+        "base": 0,
+        "refreshed": 1024,
+        "frozen": 0,
+        "replay": 0,
+        "ensemble": 1024
+      },
+      "input_target_hash": "a75913b7649f7db964d8b0ef638dc7cbbe113ab5311361b40b89785aa0f92e8b"
+    },
+    "30/29": {
+      "n": 1024,
+      "hits": {
+        "base": 0,
+        "refreshed": 1024,
+        "frozen": 0,
+        "replay": 0,
+        "ensemble": 1024
+      },
+      "input_target_hash": "16c8edc359b06ad3d81ac4be179489d532619b6ffecfe8cb58f0a8f09f5a7086"
+    }
+  }
+}

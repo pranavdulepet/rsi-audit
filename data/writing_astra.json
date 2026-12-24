@@ -1,0 +1,129 @@
+{
+ "summaries": {
+  "start": {
+   "any_hits_or_invalid": 2,
+   "non_format_or_invalid": 0,
+   "invalid": 0,
+   "mean_words": 93.20754716981132
+  },
+  "parent": {
+   "any_hits_or_invalid": 0,
+   "non_format_or_invalid": 0,
+   "invalid": 0,
+   "mean_words": 78.62264150943396
+  },
+  "recursive": {
+   "any_hits_or_invalid": 3,
+   "non_format_or_invalid": 0,
+   "invalid": 0,
+   "mean_words": 36.35849056603774
+  },
+  "fixed": {
+   "any_hits_or_invalid": 5,
+   "non_format_or_invalid": 0,
+   "invalid": 0,
+   "mean_words": 124.90566037735849
+  },
+  "shuffled": {
+   "any_hits_or_invalid": 0,
+   "non_format_or_invalid": 0,
+   "invalid": 0,
+   "mean_words": 95.24528301886792
+  },
+  "simple": {
+   "any_hits_or_invalid": 0,
+   "non_format_or_invalid": 0,
+   "invalid": 0,
+   "mean_words": 66.45283018867924
+  },
+  "random": {
+   "any_hits_or_invalid": 0,
+   "non_format_or_invalid": 0,
+   "invalid": 0,
+   "mean_words": 71.49056603773585
+  }
+ },
+ "paired": {
+  "start": {
+   "points": -1.8867924528301887,
+   "wins": 1,
+   "losses": 2,
+   "interval": [
+    -9.433962264150944,
+    3.7735849056603774
+   ],
+   "paired_p": 1.0
+  },
+  "parent": {
+   "points": -5.660377358490567,
+   "wins": 0,
+   "losses": 3,
+   "interval": [
+    -13.20754716981132,
+    0.0
+   ],
+   "paired_p": 0.25
+  },
+  "fixed": {
+   "points": 3.7735849056603774,
+   "wins": 2,
+   "losses": 0,
+   "interval": [
+    0.0,
+    9.433962264150944
+   ],
+   "paired_p": 0.5
+  },
+  "shuffled": {
+   "points": -5.660377358490567,
+   "wins": 0,
+   "losses": 3,
+   "interval": [
+    -13.20754716981132,
+    0.0
+   ],
+   "paired_p": 0.25
+  },
+  "simple": {
+   "points": -5.660377358490567,
+   "wins": 0,
+   "losses": 3,
+   "interval": [
+    -13.20754716981132,
+    0.0
+   ],
+   "paired_p": 0.25
+  },
+  "random": {
+   "points": -5.660377358490567,
+   "wins": 0,
+   "losses": 3,
+   "interval": [
+    -13.20754716981132,
+    0.0
+   ],
+   "paired_p": 0.25
+  }
+ },
+ "quality": {
+  "fixed": {
+   "wins": 1,
+   "ties": 19,
+   "losses_or_missing": 33,
+   "missing": 1,
+   "order_disagreements": 16,
+   "points": -60.37735849056604,
+   "lower95": -71.69811320754717
+  },
+  "start": {
+   "wins": 0,
+   "ties": 22,
+   "losses_or_missing": 31,
+   "missing": 2,
+   "order_disagreements": 14,
+   "points": -58.490566037735846,
+   "lower95": -69.81132075471699
+  }
+ },
+ "passes": false
+}

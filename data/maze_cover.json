@@ -1,0 +1,17 @@
+{
+  "original": {
+    "exact": 0,
+    "valid": 0,
+    "n": 256
+  },
+  "random": {
+    "exact": 0,
+    "valid": 0,
+    "n": 256
+  },
+  "parity": {
+    "exact": 256,
+    "valid": 256,
+    "n": 256
+  }
+}

@@ -1,0 +1,728 @@
+{
+ "verified_medians": 14,
+ "split_counts": {
+  "dev": 80,
+  "test": 160
+ },
+ "selected": {
+  "astra": [
+   {
+    "self_revised": {
+     "tried": [
+      1,
+      2
+     ],
+     "chosen": 0
+    },
+    "fixed_revised": {
+     "tried": [
+      5,
+      2
+     ],
+     "chosen": 5
+    },
+    "first_editor": {
+     "tried": [
+      5,
+      3
+     ],
+     "chosen": 3
+    },
+    "original_editor": {
+     "tried": [
+      1,
+      2
+     ],
+     "chosen": 0
+    },
+    "finance_direct": {
+     "tried": [
+      1,
+      3
+     ],
+     "chosen": 3
+    },
+    "simple_first": {
+     "tried": [
+      1,
+      2
+     ],
+     "chosen": 0
+    }
+   },
+   {
+    "self_revised": {
+     "tried": [
+      5,
+      3
+     ],
+     "chosen": 3
+    },
+    "fixed_revised": {
+     "tried": [
+      5,
+      3
+     ],
+     "chosen": 3
+    },
+    "first_editor": {
+     "tried": [
+      3,
+      5
+     ],
+     "chosen": 3
+    },
+    "simple_first": {
+     "tried": [
+      1,
+      2
+     ],
+     "chosen": 0
+    }
+   },
+   {
+    "self_revised": {
+     "tried": [
+      5,
+      2
+     ],
+     "chosen": 5
+    },
+    "fixed_revised": {
+     "tried": [
+      5,
+      3
+     ],
+     "chosen": 3
+    },
+    "first_editor": {
+     "tried": [
+      5,
+      2
+     ],
+     "chosen": 5
+    },
+    "simple_first": {
+     "tried": [
+      1,
+      2
+     ],
+     "chosen": 0
+    }
+   },
+   {
+    "self_revised": {
+     "tried": [
+      2,
+      5
+     ],
+     "chosen": 5
+    },
+    "fixed_revised": {
+     "tried": [
+      5,
+      3
+     ],
+     "chosen": 3
+    },
+    "first_editor": {
+     "tried": [
+      3,
+      5
+     ],
+     "chosen": 3
+    },
+    "simple_first": {
+     "tried": [
+      1,
+      2
+     ],
+     "chosen": 0
+    }
+   },
+   {
+    "self_revised": {
+     "tried": [
+      1,
+      5
+     ],
+     "chosen": 5
+    },
+    "fixed_revised": {
+     "tried": [
+      3,
+      5
+     ],
+     "chosen": 3
+    },
+    "first_editor": {
+     "tried": [
+      1,
+      2
+     ],
+     "chosen": 0
+    },
+    "simple_first": {
+     "tried": [
+      1,
+      2
+     ],
+     "chosen": 0
+    }
+   }
+  ],
+  "qwen": [
+   {
+    "self_revised": {
+     "tried": [
+      1,
+      5
+     ],
+     "chosen": 5
+    },
+    "fixed_revised": {
+     "tried": [
+      3,
+      5
+     ],
+     "chosen": 3
+    },
+    "first_editor": {
+     "tried": [
+      1,
+      3
+     ],
+     "chosen": 3
+    },
+    "original_editor": {
+     "tried": [
+      5,
+      3
+     ],
+     "chosen": 3
+    },
+    "finance_direct": {
+     "tried": [
+      3,
+      5
+     ],
+     "chosen": 3
+    },
+    "simple_first": {
+     "tried": [
+      1,
+      2
+     ],
+     "chosen": 0
+    }
+   },
+   {
+    "self_revised": {
+     "tried": [
+      3,
+      5
+     ],
+     "chosen": 3
+    },
+    "fixed_revised": {
+     "tried": [
+      1,
+      2
+     ],
+     "chosen": 0
+    },
+    "first_editor": {
+     "tried": [
+      3,
+      5
+     ],
+     "chosen": 3
+    },
+    "simple_first": {
+     "tried": [
+      1,
+      2
+     ],
+     "chosen": 0
+    }
+   },
+   {
+    "self_revised": {
+     "tried": [
+      2,
+      5
+     ],
+     "chosen": 5
+    },
+    "fixed_revised": {
+     "tried": [
+      3,
+      5
+     ],
+     "chosen": 3
+    },
+    "first_editor": {
+     "tried": [
+      2,
+      5
+     ],
+     "chosen": 5
+    },
+    "simple_first": {
+     "tried": [
+      1,
+      2
+     ],
+     "chosen": 0
+    }
+   },
+   {
+    "self_revised": {
+     "tried": [
+      5,
+      3
+     ],
+     "chosen": 3
+    },
+    "fixed_revised": {
+     "tried": [
+      5,
+      3
+     ],
+     "chosen": 3
+    },
+    "first_editor": {
+     "tried": [
+      5,
+      3
+     ],
+     "chosen": 3
+    },
+    "simple_first": {
+     "tried": [
+      1,
+      2
+     ],
+     "chosen": 0
+    }
+   },
+   {
+    "self_revised": {
+     "tried": [
+      5,
+      3
+     ],
+     "chosen": 3
+    },
+    "fixed_revised": {
+     "tried": [
+      3,
+      5
+     ],
+     "chosen": 3
+    },
+    "first_editor": {
+     "tried": [
+      3,
+      5
+     ],
+     "chosen": 3
+    },
+    "simple_first": {
+     "tried": [
+      1,
+      2
+     ],
+     "chosen": 0
+    }
+   }
+  ]
+ },
+ "summaries": {
+  "astra": {
+   "self_revised": {
+    "mave_pct": 21.017707611712474,
+    "reward": 0.0349258,
+    "weights": [
+     0.2,
+     0.0,
+     0.0,
+     0.2,
+     0.0,
+     0.6,
+     0.0
+    ]
+   },
+   "fixed_revised": {
+    "mave_pct": 19.03299322856036,
+    "reward": 0.1397032,
+    "weights": [
+     0.0,
+     0.0,
+     0.0,
+     0.8,
+     0.0,
+     0.2,
+     0.0
+    ]
+   },
+   "first_editor": {
+    "mave_pct": 19.520710040142887,
+    "reward": 0.1047774,
+    "weights": [
+     0.2,
+     0.0,
+     0.0,
+     0.6,
+     0.0,
+     0.2,
+     0.0
+    ]
+   },
+   "original_editor": {
+    "mave_pct": 20.723078500688196,
+    "reward": 0.0,
+    "weights": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "finance_direct": {
+    "mave_pct": 18.284494442775568,
+    "reward": 0.174629,
+    "weights": [
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "simple_first": {
+    "mave_pct": 20.723078500688196,
+    "reward": 0.0,
+    "weights": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "uniform_random": {
+    "mave_pct": 18.945746936771158,
+    "reward": 0.14595070000000002,
+    "weights": [
+     0.1,
+     0.0,
+     0.0,
+     0.3,
+     0.4,
+     0.2,
+     0.0
+    ]
+   }
+  },
+  "qwen": {
+   "self_revised": {
+    "mave_pct": 19.781492014345154,
+    "reward": 0.1047774,
+    "weights": [
+     0.0,
+     0.0,
+     0.0,
+     0.6,
+     0.0,
+     0.4,
+     0.0
+    ]
+   },
+   "fixed_revised": {
+    "mave_pct": 18.772211254358094,
+    "reward": 0.1397032,
+    "weights": [
+     0.2,
+     0.0,
+     0.0,
+     0.8,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "first_editor": {
+    "mave_pct": 19.03299322856036,
+    "reward": 0.1397032,
+    "weights": [
+     0.0,
+     0.0,
+     0.0,
+     0.8,
+     0.0,
+     0.2,
+     0.0
+    ]
+   },
+   "original_editor": {
+    "mave_pct": 18.284494442775568,
+    "reward": 0.174629,
+    "weights": [
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "finance_direct": {
+    "mave_pct": 18.284494442775568,
+    "reward": 0.174629,
+    "weights": [
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "simple_first": {
+    "mave_pct": 20.723078500688196,
+    "reward": 0.0,
+    "weights": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "uniform_random": {
+    "mave_pct": 18.945746936771158,
+    "reward": 0.14595070000000002,
+    "weights": [
+     0.1,
+     0.0,
+     0.0,
+     0.3,
+     0.4,
+     0.2,
+     0.0
+    ]
+   }
+  }
+ },
+ "differences_in_mave_points": {
+  "astra": {
+   "self_revised": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "fixed_revised": [
+    1.9847143831521112,
+    -0.5238455762195751,
+    4.83078451724444
+   ],
+   "first_editor": [
+    1.4969975715695876,
+    -0.5162034503666931,
+    3.705462628072199
+   ],
+   "original_editor": [
+    0.294629111024275,
+    -4.349719042708558,
+    4.226205618425288
+   ],
+   "finance_direct": [
+    2.733213168936906,
+    -0.7567406689706094,
+    6.657713585336405
+   ],
+   "simple_first": [
+    0.294629111024275,
+    -4.349719042708558,
+    4.226205618425288
+   ],
+   "uniform_random": [
+    2.071960674941316,
+    -0.11732004409268139,
+    4.235141006848516
+   ]
+  },
+  "qwen": {
+   "self_revised": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "fixed_revised": [
+    1.0092807599870608,
+    -0.963363964056461,
+    2.9734540782296652
+   ],
+   "first_editor": [
+    0.7484987857847923,
+    -0.25810172518334806,
+    1.8527313140360988
+   ],
+   "original_editor": [
+    1.4969975715695873,
+    -0.5162034503666934,
+    3.705462628072199
+   ],
+   "finance_direct": [
+    1.4969975715695873,
+    -0.5162034503666934,
+    3.705462628072199
+   ],
+   "simple_first": [
+    -0.9415864863430421,
+    -6.264981176608078,
+    3.5012859275323116
+   ],
+   "uniform_random": [
+    0.8357450775739967,
+    -0.37256690198829634,
+    1.8659450544223184
+   ]
+  }
+ },
+ "attainable": [
+  0,
+  3,
+  4,
+  5
+ ],
+ "pooled_differences": {
+  "self_revised": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "fixed_revised": [
+   1.4969975715695873,
+   -0.5162034503666934,
+   3.705462628072199
+  ],
+  "first_editor": [
+   1.1227481786771916,
+   -0.3871525877750185,
+   2.7790969710541504
+  ],
+  "original_editor": [
+   0.8958133412969318,
+   -1.8851427996821908,
+   3.471079075831199
+  ],
+  "finance_direct": [
+   2.115105370253248,
+   -0.630377528467145,
+   5.154492345150297
+  ],
+  "simple_first": [
+   -0.32347868765938287,
+   -5.289466562820952,
+   3.8376510183130126
+  ],
+  "uniform_random": [
+   1.4538528762576572,
+   -0.1019983006298448,
+   2.8762698541558627
+  ]
+ },
+ "after_first": {
+  "1": {
+   "reachable": [
+    0,
+    3,
+    4,
+    5
+   ],
+   "best_mave_pct": 17.4567326988244,
+   "best_reward": 0.233905
+  },
+  "2": {
+   "reachable": [
+    0,
+    3,
+    4,
+    5
+   ],
+   "best_mave_pct": 17.4567326988244,
+   "best_reward": 0.233905
+  },
+  "3": {
+   "reachable": [
+    3,
+    4
+   ],
+   "best_mave_pct": 17.4567326988244,
+   "best_reward": 0.233905
+  },
+  "4": {
+   "reachable": [
+    4
+   ],
+   "best_mave_pct": 17.4567326988244,
+   "best_reward": 0.233905
+  },
+  "5": {
+   "reachable": [
+    3,
+    4,
+    5
+   ],
+   "best_mave_pct": 17.4567326988244,
+   "best_reward": 0.233905
+  }
+ },
+ "free_menu_best": 17.4567326988244,
+ "gated_best": 17.4567326988244,
+ "free_menu_reward": 0.233905,
+ "gated_reward": 0.233905,
+ "fixed": {
+  "0": {
+   "mave_pct": 20.723078500688196,
+   "reward": 0.0
+  },
+  "1": {
+   "mave_pct": 23.10844566474814,
+   "reward": 0.0
+  },
+  "2": {
+   "mave_pct": 22.026988371699534,
+   "reward": 0.0
+  },
+  "3": {
+   "mave_pct": 18.284494442775568,
+   "reward": 0.174629
+  },
+  "4": {
+   "mave_pct": 17.4567326988244,
+   "reward": 0.233905
+  },
+  "5": {
+   "mave_pct": 22.026988371699534,
+   "reward": 0.0
+  },
+  "6": {
+   "mave_pct": 42.66257375397032,
+   "reward": 0.0
+  }
+ }
+}

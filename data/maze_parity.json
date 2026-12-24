@@ -1,0 +1,65 @@
+{
+  "tree": {
+    "hits": 384,
+    "n": 384,
+    "mean_distance": 7.106770833333333,
+    "failed_stops": {}
+  },
+  "off_even": {
+    "hits": 384,
+    "n": 384,
+    "mean_distance": 7.106770833333333,
+    "failed_stops": {}
+  },
+  "off_odd": {
+    "hits": 49,
+    "n": 384,
+    "mean_distance": 7.106770833333333,
+    "failed_stops": {
+      "cycle_length_2": 335
+    }
+  },
+  "short_even": {
+    "hits": 384,
+    "n": 384,
+    "mean_distance": 4.388020833333333,
+    "failed_stops": {}
+  },
+  "short_odd": {
+    "hits": 3,
+    "n": 384,
+    "mean_distance": 5.111979166666667,
+    "failed_stops": {
+      "cycle_length_2": 381
+    }
+  },
+  "six_even": {
+    "hits": 384,
+    "n": 384,
+    "mean_distance": 4.7421875,
+    "failed_stops": {}
+  },
+  "six_one_odd": {
+    "hits": 0,
+    "n": 384,
+    "mean_distance": 4.760416666666667,
+    "failed_stops": {
+      "cycle_length_2": 384
+    }
+  },
+  "off_even minus off_odd": [
+    0.8723958333333334,
+    0.8385416666666666,
+    0.9036458333333334
+  ],
+  "short_even minus short_odd": [
+    0.9921875,
+    0.9817708333333334,
+    1.0
+  ],
+  "six_even minus six_one_odd": [
+    1.0,
+    1.0,
+    1.0
+  ]
+}

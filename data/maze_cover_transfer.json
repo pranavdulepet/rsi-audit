@@ -1,0 +1,18 @@
+{
+  "ring_five_chords": {
+    "n": 128,
+    "hits": {
+      "original": 2,
+      "random": 3,
+      "parity": 128
+    }
+  },
+  "tree_six_edges": {
+    "n": 128,
+    "hits": {
+      "original": 3,
+      "random": 6,
+      "parity": 128
+    }
+  }
+}

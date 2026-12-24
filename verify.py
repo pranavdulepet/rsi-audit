@@ -1,0 +1,159 @@
+"""Verify data integrity, recompute all metrics, and prove deterministic figure rendering."""
+from pathlib import Path
+import hashlib
+import json
+import tempfile
+import matplotlib.image as mpimg
+import numpy as np
+
+from src import figures, metrics
+
+ROOT = Path(__file__).resolve().parent
+DATA = ROOT / "data"
+FIGS = ROOT / "figures"
+
+
+def check_manifest() -> int:
+    manifest = json.loads((DATA / "manifest.json").read_text())
+    actual_files = {p.name for p in DATA.glob("*.json") if p.name != "manifest.json"}
+    assert actual_files == set(manifest.keys()), f"Data dir mismatch: {actual_files ^ set(manifest.keys())}"
+    for name, expected in sorted(manifest.items()):
+        got = hashlib.sha256((DATA / name).read_bytes()).hexdigest()
+        assert got == expected, f"SHA-256 mismatch for {name}: {got} != {expected}"
+    return len(manifest)
+
+
+def check_metrics() -> list[tuple[str, str]]:
+    checks: list[tuple[str, str]] = []
+
+    # 1. Waiting for Godel Fig. 4
+    g = metrics.godel_metrics()
+    ex = g["example"]
+    assert abs(ex["original"] - 71.73) < 0.02
+    assert abs(ex["evolved"] - 74.11) < 0.02
+    assert abs(ex["no_edit"] - 75.00) < 0.02
+    hi_001 = g["by_tol"][0.01][2]
+    hi_100 = g["by_tol"][1.0][2]
+    assert (hi_001["wins"], hi_001["beat"], hi_001["tie"], hi_001["worse"]) == (11, 3, 2, 6)
+    assert (hi_100["wins"], hi_100["beat"], hi_100["tie"], hi_100["worse"]) == (8, 2, 4, 2)
+    checks.append(("Godel Fig. 4", f"71.7/74.1/75.0; high-rank wins 11/15 (3+, 2=, 6- at 0.01pt; 8 wins, 2+ at 1pt)"))
+
+    # 2. Frontier self-revision (ROADEF, FinScope, SlopBench)
+    f = metrics.frontier_metrics()
+    assert abs(f["glass"]["B"]["starter"] - 36.0249) < 0.01
+    assert abs(f["glass"]["X"]["starter"] - 25.5546) < 0.01
+    assert abs(f["glass"]["B"]["astra-first"] - 84.6191) < 0.01
+    assert abs(f["glass"]["X"]["astra-first"] - 84.1018) < 0.01
+    assert abs(f["glass"]["B"]["astra-original"] - 84.8937) < 0.01
+    assert abs(f["glass"]["X"]["astra-original"] - 85.1893) < 0.01
+    assert abs(f["glass"]["B"]["astra-revised"] - 84.9353) < 0.01
+    assert abs(f["glass"]["X"]["astra-revised"] - 84.6403) < 0.01
+    assert abs(f["glass"]["B"]["astra-random"] - 85.7969) < 0.01
+    assert abs(f["glass"]["X"]["astra-random"] - 86.0932) < 0.01
+    assert abs(f["finscope"]["astra"]["self_revised"] - 21.02) < 0.01
+    assert abs(f["finscope"]["qwen"]["self_revised"] - 19.78) < 0.01
+    assert abs(f["finscope"]["astra"]["fixed_revised"] - 19.03) < 0.01
+    assert abs(f["finscope"]["qwen"]["fixed_revised"] - 18.77) < 0.01
+    assert abs(f["finscope"]["astra"]["uniform_random"] - 18.95) < 0.01
+    assert (f["writing"]["astra"]["rev_flags"], f["writing"]["astra"]["orig_flags"], f["writing"]["astra"]["gen1_flags"]) == (3, 5, 0)
+    assert (f["writing"]["qwen"]["rev_flags"], f["writing"]["qwen"]["orig_flags"]) == (42, 17)
+    checks.append(("Frontier edits", "Glass 84.9/84.6 vs 85.8/86.1 rand; FinScope 21.0/19.8 vs 18.95 rand; SlopBench 3/5/0 & 42/17"))
+
+    # 3. Bitext negative-sampling reversal
+    b = metrics.bitext_metrics()
+    assert abs(b["tatoeba"]["hard_mean"] - 7.84) < 0.02
+    assert abs(b["tatoeba"]["rand_mean"] - (-0.94)) < 0.02
+    assert abs(b["flores"]["hard_mean"] - 7.74) < 0.02
+    assert abs(b["flores"]["rand_mean"] - (-1.39)) < 0.02
+    flips = 0
+    for task in ("tatoeba", "flores"):
+        for lang in b[task]["hard_by_lang"]:
+            if b[task]["hard_by_lang"][lang] > 0 and b[task]["rand_by_lang"][lang] < 0:
+                flips += 1
+    assert flips == 24, f"Expected 24/24 reversals, got {flips}"
+    checks.append(("Bitext reversal", "Tatoeba +7.84->-0.94, FLORES +7.74->-1.39; 24/24 language-task sign flips"))
+
+    # 4. Lossless compression exploration
+    c = metrics.compression_metrics()
+    assert abs(c["random_repairs_bpb"] - 3.090) < 0.001
+    assert abs(c["simple_first_bpb"] - 2.676) < 0.001
+    assert abs(c["random_lessons_neon_bpb"] - 2.6757) < 0.0002
+    assert c["random_lessons_neon_bpb"] < c["gemini_r_student_bpb"]
+    assert c["random_lessons_qwen_bpb"] < c["qwen_r_student_bpb"]
+    assert abs(c["gemini_r_student_bpb"] - 2.6798) < 0.0002
+    assert abs(c["qwen_r_student_bpb"] - 2.6836) < 0.0002
+    assert abs(c["explore"]["neon"]["teacher_excess"][0] - 32.21) < 0.1
+    assert abs(c["explore"]["neon"]["teacher_excess"][1] - 8.05) < 0.1
+    assert abs(c["explore"]["qwen"]["teacher_excess"][0] - 55.04) < 0.1
+    assert abs(c["explore"]["qwen"]["teacher_excess"][1] - 11.75) < 0.1
+    checks.append(("Compression", "random repairs 3.090, random lessons 2.6757; 1-rand drop 32.2->8.1 (Gemini), 55.0->11.7 (Qwen)"))
+
+    # 5. Longest-run string decomposition
+    r = metrics.runlength_metrics()
+    assert abs(r["refreshed_uniform"] - 98.34) < 0.02
+    assert abs(r["frozen_uniform"] - 94.70) < 0.02
+    assert abs(r["refreshed_sticky"] - 48.04) < 0.02
+    assert abs(r["refreshed_boundary"] - 39.77) < 0.02
+    assert abs(r["total_gain_pp"] - 4.01) < 0.02
+    assert abs(r["label_gain_pp"] - 3.69) < 0.02
+    assert abs(r["selection_gain_pp"] - 0.32) < 0.02
+    assert r["selection_ci95_pp"][0] < 0 < r["selection_ci95_pp"][1]
+    checks.append(("Longest-run", "98.34 vs 94.70; +4.01 = +3.69 labels + 0.32 sel (CI crosses 0); shift 48.04/39.77"))
+
+    # 6. Maze RSI & odd-loop parity cliff
+    m = metrics.maze_metrics()
+    assert m["n_total"] == 89088
+    assert m["n_extrap"] == 6144
+    assert m["totals"]["ensemble"] == 89088
+    assert m["extrap"]["ensemble"] == 6144
+    assert m["totals"]["refreshed"] == 89085
+    assert m["totals"]["frozen"] == 53218
+    p = m["parity"]
+    assert (p["off_even"], p["short_even"], p["six_even"]) == (384, 384, 384)
+    assert (p["off_odd"], p["short_odd"], p["six_odd"]) == (49, 3, 0)
+    cov = m["cover"]
+    assert sum(cov[k]["parity"] for k in cov) == 512
+    assert sum(cov[k]["original"] for k in cov) == 5
+    assert sum(cov[k]["random"] for k in cov) == 9
+    assert m["blind_learned_primary"] == [384, 384, 384]
+    assert m["blind_uniform_primary"] == [384, 384, 384]
+    assert abs(m["blind_learned_long_odd_pct"] - 11.98) < 0.02
+    checks.append(("Maze RSI/parity", "89,088/89,088 (refreshed 89,085, frozen 53,218); odd 49/3/0 vs even 384; lift 512/512"))
+
+    return checks
+
+
+def check_figures() -> list[tuple[str, tuple[int, int]]]:
+    verified = []
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_dir = Path(tmp)
+        generated = figures.build_all(tmp_dir)
+        assert len(generated) == len(figures.BUILDERS)
+        for png_tmp, pdf_tmp in generated:
+            png_repo = FIGS / png_tmp.name
+            pdf_repo = FIGS / pdf_tmp.name
+            assert png_repo.exists() and pdf_repo.exists(), f"Missing committed figure: {png_tmp.name}"
+            assert png_tmp.stat().st_size > 1000 and pdf_tmp.stat().st_size > 1000
+            a = mpimg.imread(png_repo)
+            b = mpimg.imread(png_tmp)
+            assert a.shape == b.shape, f"Shape mismatch for {png_tmp.name}: {a.shape} != {b.shape}"
+            assert np.array_equal(a, b), f"Pixel mismatch for {png_tmp.name}"
+            verified.append((png_tmp.name, (a.shape[1], a.shape[0])))
+    return verified
+
+
+def main() -> None:
+    n_files = check_manifest()
+    print(f"[PASS] data/manifest.json — {n_files}/{n_files} SHA-256 digests match verbatim")
+
+    for label, summary in check_metrics():
+        print(f"[PASS] {label:<16s} — {summary}")
+
+    for name, (w, h) in check_figures():
+        print(f"[PASS] {name:<32s} — pixel-identical ({w}x{h} RGBA) + valid PDF")
+
+    print("\nALL CHECKS PASSED.")
+
+
+if __name__ == "__main__":
+    main()

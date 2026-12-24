@@ -1,0 +1,18 @@
+{
+  "bitext_replication.json": "ee28526e2ce3f9d6d0d32e8c7249dc8f6d6c93123086e97718e43305e4093db7",
+  "compression_neon_explore.json": "5ef0208e1c9b21c1ae6f8a608ab899347c9e8e4b3911a6004f9b207bb03bbc81",
+  "compression_qwen_explore.json": "33c3608d5fd146dda50f80bded754a0b5ad3571ef0fb6d4dd123869d19a4586d",
+  "compression_results.json": "13fbb2f76b8e83a68c3e4d6cca44a337fa2297717adf5dd2afc18339f0288b1c",
+  "finscope_transfer.json": "a6ba19c0207c7c8f96c4ca8901817efe7d5f1fc20a9c45ca60d2d331c9bc39f5",
+  "glass_editor.json": "7a26317ea831a86586d4967e8076806a0d385fb9f489b05b53436f4b1a7a6a4d",
+  "godel_fig4.json": "956ab4d43fba497a7110fd089cc35889c8d65268f81111e999a45a409a2e5896",
+  "maze_blind_repair.json": "5da01f4dfcb65de4ed5f631f4ffb46221983e759d05203ef699787e2f862877c",
+  "maze_cover.json": "a23b43d852335abd4b770d647e83acdfdb8e6b305ed90dfa1795aa1fd25ca01f",
+  "maze_cover_transfer.json": "c71a1789af1a672443ce5773126d86d399ca75ac81435565e3fafbe44da1b190",
+  "maze_official_counts.json": "207908e308b7b586f130f9cb2af853eb0234a0c87384b84b97b28aa6c61c2e01",
+  "maze_parity.json": "7ca68e88e78c75fe3f30a4694a563232dc68a4722d173d56a95918212d4fefda",
+  "runlength_blind.json": "e34965cc4c587d6623f220c432a71d11b5df0b043e682b20e2c9f1666aa05d8a",
+  "runlength_teacher.json": "479df4b5f203eeeb8a19c23d3a41afacf3c28081053535934fa7361bbee0f630",
+  "writing_astra.json": "dacb85790c21128fd743476404d4cf80b402a66ca063da10be1fce9653d32ae9",
+  "writing_qwen.json": "62eff9ba34af7d21183103b01b9fb75220858c0c32e5369141bad3c50ae031c9"
+}
