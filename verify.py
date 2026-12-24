@@ -6,11 +6,12 @@ import tempfile
 import matplotlib.image as mpimg
 import numpy as np
 
-from src import figures, metrics
+from src import figures, interactive, metrics
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
 FIGS = ROOT / "figures"
+INTERACTIVE = ROOT / "interactive" / "index.html"
 
 
 def check_manifest() -> int:
@@ -142,6 +143,25 @@ def check_figures() -> list[tuple[str, tuple[int, int]]]:
     return verified
 
 
+def check_interactive() -> tuple[int, int]:
+    assert INTERACTIVE.exists(), f"Missing {INTERACTIVE}"
+    with tempfile.TemporaryDirectory() as tmp:
+        rebuilt = interactive.write_interactive(Path(tmp))
+        got = INTERACTIVE.read_bytes()
+        exp = rebuilt.read_bytes()
+        assert got == exp, "interactive/index.html differs from fresh rebuild"
+    html = got.decode("utf-8")
+    assert "/Users/" not in html, "Private local path leaked into interactive/index.html"
+    marker = '<script id="rsi-data" type="application/json">'
+    start = html.index(marker) + len(marker)
+    end = html.index("</script>", start)
+    payload = json.loads(html[start:end])
+    assert len(payload["godel"]["rows"]) == 15
+    assert len(payload["bitext"]["langs"]) == 12
+    assert len(payload["bitext"]["regimes"]) == 8
+    return len(got), len(payload["godel"]["rows"])
+
+
 def main() -> None:
     n_files = check_manifest()
     print(f"[PASS] data/manifest.json — {n_files}/{n_files} SHA-256 digests match verbatim")
@@ -151,6 +171,9 @@ def main() -> None:
 
     for name, (w, h) in check_figures():
         print(f"[PASS] {name:<32s} — pixel-identical ({w}x{h} RGBA) + valid PDF")
+
+    size_b, n_rows = check_interactive()
+    print(f"[PASS] {'interactive/index.html':<32s} — byte-identical ({size_b:,} B, {n_rows} panels, valid JSON)")
 
     print("\nALL CHECKS PASSED.")
 

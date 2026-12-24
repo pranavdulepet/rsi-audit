@@ -65,7 +65,24 @@ def godel_metrics(data_dir: Path = DATA_DIR) -> dict:
             })
         by_tol[tol_pt] = ranks
 
-    return {"example": example, "by_tol": by_tol}
+    rows = []
+    for row in paper["rows"]:
+        order = sorted(range(3), key=lambda i: row["unchanged"][i])
+        rows.append({
+            "model": row["model"],
+            "task": row["task"],
+            "targets": [
+                {
+                    "rank": ("Lowest", "Middle", "Highest")[r],
+                    "original": round(row["initial"][idx] * 100.0, 2),
+                    "evolved": round(row["selected"][idx] * 100.0, 2),
+                    "no_edit": round(row["unchanged"][idx] * 100.0, 2),
+                }
+                for r, idx in enumerate(order)
+            ],
+        })
+
+    return {"example": example, "by_tol": by_tol, "rows": rows}
 
 
 def frontier_metrics(data_dir: Path = DATA_DIR) -> dict:
@@ -77,9 +94,9 @@ def frontier_metrics(data_dir: Path = DATA_DIR) -> dict:
     glass_methods = [
         ("starter", "Starter"),
         ("astra-first", "Astra 1st edit"),
-        ("astra-original", "Orig. instr."),
-        ("astra-revised", "Rev. instr."),
-        ("astra-random", "Rand. instr. (raw)"),
+        ("astra-original", "Original prompt"),
+        ("astra-revised", "Self-revised prompt"),
+        ("astra-random", "Random prompt (raw)"),
         ("human-simple", "Human packer"),
     ]
     glass_table = {
@@ -124,16 +141,36 @@ def frontier_metrics(data_dir: Path = DATA_DIR) -> dict:
     }
 
 
+SWEEP_KEYS = (
+    ("policy", "Hard negatives"),
+    ("x2", "Dict ×2"),
+    ("x1", "Dict ×1"),
+    ("x0.5", "Dict ×0.5"),
+    ("x0.25", "Dict ×0.25"),
+    ("x0", "Spelling-only (×0)"),
+    ("zero", "Zeroed 1 weight"),
+    ("rand", "Random negatives"),
+)
+
+
 def bitext_metrics(data_dir: Path = DATA_DIR) -> dict:
     rep = _load("bitext_replication.json", data_dir)
     out = {}
     for task in ("tatoeba", "flores"):
         eff = rep[task]["effects"]
+        sweep = {
+            k: {
+                "mean": eff[k]["all"],
+                "by_lang": eff[k]["by_language"],
+            }
+            for k, _ in SWEEP_KEYS
+        }
         out[task] = {
             "hard_mean": eff["policy"]["all"],
             "rand_mean": eff["rand"]["all"],
             "hard_by_lang": eff["policy"]["by_language"],
             "rand_by_lang": eff["rand"]["by_language"],
+            "sweep": sweep,
         }
     return out
 

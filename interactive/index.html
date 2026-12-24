@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>rsi-audit — Interactive Figures</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f8fafc;
+    --border: #e2e8f0;
+    --ink: #0f172a;
+    --muted: #475569;
+    --blue: #2563eb;
+    --green: #10b981;
+    --coral: #ef4444;
+    --amber: #f59e0b;
+    --slate: #94a3b8;
+    --light: #e2e8f0;
+    --font: Geist, Inter, "Avenir Next", "Helvetica Neue", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 40px 24px 72px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  h1 { font-size: 24px; font-weight: 700; margin: 0 0 6px; letter-spacing: -0.02em; }
+  .lead { margin: 0 0 36px; font-size: 14px; color: var(--muted); }
+  section {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+    background: #fff;
+  }
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  h2 { font-size: 16px; font-weight: 600; margin: 0; letter-spacing: -0.01em; }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  button.pill {
+    font-family: var(--font);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 120ms ease;
+  }
+  button.pill:hover { border-color: #cbd5e1; color: var(--ink); }
+  button.pill.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+  select {
+    font-family: var(--font);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+  .panel-title { font-size: 12.5px; font-weight: 600; color: var(--ink); margin: 0 0 10px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; font-size: 11.5px; color: var(--muted); }
+  .leg { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .stat-row { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 12px; }
+  .stat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .stat strong { color: var(--ink); font-size: 14px; display: block; margin-top: 2px; }
+  input[type="range"] { width: 180px; accent-color: var(--blue); cursor: pointer; }
+  .svg-box { width: 100%; height: auto; display: block; }
+  @media (max-width: 720px) {
+    .grid2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>rsi-audit</h1>
+  <p class="lead">Interactive figures built offline from the checksummed JSONs in <code>data/</code>.</p>
+
+  <section id="sec-godel">
+    <div class="head">
+      <h2>1. Evolved editor wins vs. leaving alone (Waiting for G&ouml;del, Fig. 4)</h2>
+      <div class="controls" id="tol-pills">
+        <span style="font-size:12px;color:var(--muted);margin-right:2px;">Tie tolerance:</span>
+        <button class="pill active" data-tol="0.01">0.01 pt</button>
+        <button class="pill" data-tol="0.5">0.50 pt</button>
+        <button class="pill" data-tol="1">1.00 pt</button>
+        <button class="pill" data-tol="2">2.00 pt</button>
+      </div>
+    </div>
+    <div class="grid2">
+      <div>
+        <p class="panel-title">All 45 targets by starting rank</p>
+        <svg id="godel-stack" class="svg-box" viewBox="0 0 420 175"></svg>
+        <div class="legend">
+          <span class="leg"><span class="sw" style="background:var(--green)"></span>Beat no edit</span>
+          <span class="leg"><span class="sw" style="background:var(--amber)"></span>Tied no edit</span>
+          <span class="leg"><span class="sw" style="background:var(--coral)"></span>Below no edit</span>
+          <span class="leg"><span class="sw" style="background:var(--light)"></span>Did not win</span>
+        </div>
+      </div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+          <p class="panel-title" style="margin:0;">Single model &times; benchmark</p>
+          <select id="godel-select" aria-label="Select model and benchmark"></select>
+        </div>
+        <svg id="godel-detail" class="svg-box" viewBox="0 0 420 175"></svg>
+        <div class="legend">
+          <span class="leg"><span class="sw" style="background:var(--slate)"></span>Original editor</span>
+          <span class="leg"><span class="sw" style="background:var(--coral)"></span>Evolved editor</span>
+          <span class="leg"><span class="sw" style="background:var(--blue)"></span>No edit</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-bitext">
+    <div class="head">
+      <h2>2. Translation retrieval negative-sampling sweep (12 unseen languages)</h2>
+      <div class="controls" id="bitext-pills"></div>
+    </div>
+    <div class="grid2">
+      <div>
+        <p class="panel-title">(a) Tatoeba &mdash; updated &minus; interrupted (pp)</p>
+        <svg id="bitext-tatoeba" class="svg-box" viewBox="0 0 430 330"></svg>
+      </div>
+      <div>
+        <p class="panel-title">(b) FLORES-200 &mdash; updated &minus; interrupted (pp)</p>
+        <svg id="bitext-flores" class="svg-box" viewBox="0 0 430 330"></svg>
+      </div>
+    </div>
+    <div class="stat-row" id="bitext-stats"></div>
+  </section>
+
+  <section id="sec-comp-maze">
+    <div class="grid2">
+      <div>
+        <div class="head" style="margin-bottom:10px;">
+          <h2>3. Compression exploration</h2>
+          <div class="controls">
+            <label for="comp-slider" style="font-size:12px;color:var(--muted);">Random / block: <strong id="comp-r" style="color:var(--ink);">1</strong></label>
+            <input id="comp-slider" type="range" min="0" max="12" step="1" value="1">
+          </div>
+        </div>
+        <svg id="comp-svg" class="svg-box" viewBox="0 0 430 230"></svg>
+        <div class="legend">
+          <span class="leg"><span class="sw" style="background:var(--blue)"></span>Gemini 4 Neon</span>
+          <span class="leg"><span class="sw" style="background:var(--coral)"></span>Qwen4-35B-A3B</span>
+          <span class="leg"><span class="sw" style="background:var(--slate)"></span>Simple-first</span>
+        </div>
+        <div class="stat-row" id="comp-stats"></div>
+      </div>
+      <div>
+        <div class="head" style="margin-bottom:10px;">
+          <h2>4. Maze parity &amp; lift repair</h2>
+          <div class="controls" id="maze-pills">
+            <button class="pill active" data-mode="parity">Loop parity</button>
+            <button class="pill" data-mode="cover">Frozen-weight lift</button>
+          </div>
+        </div>
+        <svg id="maze-svg" class="svg-box" viewBox="0 0 430 230"></svg>
+        <div class="legend" id="maze-legend"></div>
+        <div class="stat-row" id="maze-stats"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script id="rsi-data" type="application/json">{"bitext":{"flores":{"sweep":{"policy":{"by_lang":{"bg":7.8227931488801055,"ca":2.2891963109354427,"el":3.606719367588932,"et":9.782608695652174,"hr":12.878787878787875,"lt":12.615283267457182,"lv":16.403162055335965,"nb":4.5289855072463725,"ru":2.239789196310935,"sl":10.210803689064557,"tr":8.38274044795784,"uk":2.1574440052700923},"mean":7.743192797540623},"rand":{"by_lang":{"bg":-1.3504611330698288,"ca":-0.11528326745717976,"el":-0.9222661396574434,"et":-2.4044795783926225,"hr":-1.5974967061923593,"lt":-1.6633728590250325,"lv":-2.5362318840579703,"nb":-0.1317523056653466,"ru":-0.6587615283267464,"sl":-2.223320158102767,"tr":-2.7173913043478266,"uk":-0.4117259552042161},"mean":-1.3943785682916117},"x0":{"by_lang":{"bg":-1.416337285902502,"ca":0.0329380764163408,"el":-1.037549407114624,"et":-1.0869565217391315,"hr":-0.2799736495388648,"lt":-0.7905138339920926,"lv":1.1842378929335002e-15,"nb":0.11528326745718213,"ru":-0.32938076416337275,"sl":-0.6093544137022407,"tr":-0.04940711462450764,"uk":-0.6258234519104083},"mean":-0.506422924901185},"x0.25":{"by_lang":{"bg":2.2397891963109364,"ca":0.2635046113306956,"el":2.256258234519105,"et":7.2463768115942,"hr":3.1126482213438726,"lt":3.293807641633728,"lv":5.08893280632411,"nb":0.6752305665349189,"ru":1.0540184453227937,"sl":4.00197628458498,"tr":3.8208168642951263,"uk":0.36231884057971014},"mean":2.7846398770311813},"x0.5":{"by_lang":{"bg":8.679183135704873,"ca":2.3715415019762838,"el":4.940711462450594,"et":8.975625823451908,"hr":10.540184453227928,"lt":10.276679841897232,"lv":13.257575757575758,"nb":2.5197628458498045,"ru":2.42094861660079,"sl":9.584980237154152,"tr":8.646245059288539,"uk":2.173913043478261},"mean":7.032279314888011},"x1":{"by_lang":{"bg":7.493412384716734,"ca":2.7009222661396564,"el":3.1949934123847163,"et":9.68379446640316,"hr":14.723320158102771,"lt":14.081027667984188,"lv":16.93017127799737,"nb":4.924242424242425,"ru":2.7009222661396577,"sl":10.293148880105402,"tr":9.305006587615285,"uk":2.322134387351779},"mean":8.196091348265261},"x2":{"by_lang":{"bg":6.324110671936758,"ca":3.27733860342556,"el":2.025691699604743,"et":9.420289855072463,"hr":14.822134387351781,"lt":13.55401844532279,"lv":17.819499341238473,"nb":5.879446640316208,"ru":2.272727272727273,"sl":9.617918313570488,"tr":7.229907773386035,"uk":1.4492753623188406},"mean":7.807696530522618},"zero":{"by_lang":{"bg":0.2964426877470358,"ca":0.06587615283267212,"el":0.32938076416337364,"et":0.9716732542819493,"hr":0.0494071146245029,"lt":0.32938076416337597,"lv":1.2845849802371514,"nb":0.3293807641633724,"ru":0.0823451910408431,"sl":0.0658761528326733,"tr":0.9552042160737813,"uk":0.4446640316205535},"mean":0.43368467281510703}}},"langs":[["bg","Bulgarian"],["ca","Catalan"],["hr","Croatian"],["et","Estonian"],["el","Greek"],["lv","Latvian"],["lt","Lithuanian"],["nb","Norwegian"],["ru","Russian"],["sl","Slovenian"],["tr","Turkish"],["uk","Ukrainian"]],"regimes":[["policy","Hard negatives"],["x2","Dict \u00d72"],["x1","Dict \u00d71"],["x0.5","Dict \u00d70.5"],["x0.25","Dict \u00d70.25"],["x0","Spelling-only (\u00d70)"],["zero","Zeroed 1 weight"],["rand","Random negatives"]],"tatoeba":{"sweep":{"policy":{"by_lang":{"bg":3.1999999999999997,"ca":13.883333333333333,"el":2.883333333333333,"et":6.45,"hr":15.116666666666667,"lt":11.050000000000002,"lv":12.633333333333335,"nb":12.85,"ru":1.116666666666667,"sl":9.254759011745648,"tr":4.716666666666666,"uk":0.9666666666666667},"mean":7.843452139867692},"rand":{"by_lang":{"bg":-0.4499999999999999,"ca":-0.4666666666666674,"el":-0.6666666666666664,"et":-1.466666666666667,"hr":-1.583333333333331,"lt":-0.9333333333333323,"lv":-2.183333333333333,"nb":-0.15000000000000333,"ru":-0.26666666666666666,"sl":-2.085864722559741,"tr":-0.9166666666666673,"uk":-0.13333333333333328},"mean":-0.9418776157688674},"x0":{"by_lang":{"bg":-0.5000000000000001,"ca":0.4666666666666674,"el":-0.48333333333333356,"et":-0.18333333333333238,"hr":0.20000000000000048,"lt":-0.6499999999999998,"lv":-0.05000000000000012,"nb":-0.24999999999999764,"ru":-0.18333333333333332,"sl":0.26326447954637483,"tr":0.33333333333333304,"uk":-0.24999999999999992},"mean":-0.10722796003780176},"x0.25":{"by_lang":{"bg":1.3333333333333333,"ca":4.3666666666666645,"el":1.2666666666666668,"et":4.85,"hr":3.3000000000000007,"lt":4.116666666666666,"lv":5.966666666666666,"nb":0.9666666666666662,"ru":0.9,"sl":4.515998379910895,"tr":2.1000000000000005,"uk":0.28333333333333327},"mean":2.8304998649925746},"x0.5":{"by_lang":{"bg":3.2166666666666663,"ca":11.516666666666666,"el":3.633333333333333,"et":6.0,"hr":13.616666666666665,"lt":10.616666666666665,"lv":11.516666666666667,"nb":7.200000000000004,"ru":1.6500000000000001,"sl":9.55852571891454,"tr":3.8166666666666664,"uk":1.0499999999999998},"mean":6.949321587687323},"x1":{"by_lang":{"bg":3.0500000000000003,"ca":13.716666666666667,"el":2.6333333333333333,"et":5.883333333333333,"hr":15.450000000000001,"lt":11.433333333333335,"lv":12.933333333333335,"nb":15.033333333333331,"ru":1.1500000000000001,"sl":9.781287970838397,"tr":4.966666666666666,"uk":1.1666666666666667},"mean":8.099829553125423},"x2":{"by_lang":{"bg":2.1999999999999997,"ca":14.333333333333334,"el":2.1166666666666667,"et":5.283333333333334,"hr":16.216666666666665,"lt":10.799999999999999,"lv":12.833333333333334,"nb":18.149999999999995,"ru":0.9166666666666666,"sl":8.282705548805184,"tr":4.666666666666667,"uk":0.8166666666666668},"mean":8.051336573511541},"zero":{"by_lang":{"bg":0.8333333333333334,"ca":0.8000000000000007,"el":-0.30000000000000027,"et":-0.03333333333333351,"hr":1.1666666666666679,"lt":0.6166666666666666,"lv":-0.14999999999999977,"nb":0.28333333333332905,"ru":0.08333333333333341,"sl":-0.5265289590927485,"tr":0.9166666666666666,"uk":0.11666666666666659},"mean":0.31723369785338185}}}},"compression":{"neon":{"random_counts":[0,1,2,3,4,5,6,7,8,9,10,11,12],"simple_excess":[53.19066750750828,9.188694629124916,4.534641147535989,3.1303221978164486,2.13025374122372,1.7249804558217563,1.5752391119895903,1.8297137062035507,2.127103403374908,2.015800608219709,1.7554599997710585,2.2503556127800306,-0.7225745204644252],"teacher_excess":[32.2058742602237,8.052088400918645,4.600646336475112,3.3845004634532883,2.5750606013751898,1.9081755781814036,1.9108112353010687,2.1145627414786428,2.3269316104429505,2.3332310489107555,2.0458410210180134,2.2560167190427416,-0.7225745204644252]},"qwen":{"random_counts":[0,1,2,3,4,5,6,7,8,9,10,11,12],"simple_excess":[116.09935937624755,15.826469767832752,7.417823784287403,4.774042602280149,3.1097437500557934,2.2717720123852647,2.1162749564459515,2.3047588346447045,2.565317609479867,2.480689831685645,1.9544373072826748,2.401197091311813,-0.7202197821777334],"teacher_excess":[55.03547841091139,11.747603618048663,7.166267001417426,5.0249887720179025,3.556141967164861,2.6941931326854296,2.4369177699938294,2.546349165054085,2.8990360239208313,2.9540781081087153,2.2655481881031503,2.337235016504957,-0.7202197821777334]}},"godel":{"rows":[{"model":"Kimi K3.1 Pro","targets":[{"evolved":71.13,"no_edit":70.54,"original":71.13,"rank":"Lowest"},{"evolved":72.92,"no_edit":75.0,"original":72.92,"rank":"Middle"},{"evolved":74.11,"no_edit":75.0,"original":71.73,"rank":"Highest"}],"task":"Polyglot"},{"model":"Kimi K3","targets":[{"evolved":75.89,"no_edit":74.11,"original":74.7,"rank":"Lowest"},{"evolved":78.87,"no_edit":75.6,"original":76.49,"rank":"Middle"},{"evolved":75.6,"no_edit":77.38,"original":72.62,"rank":"Highest"}],"task":"Polyglot"},{"model":"GLM 5.3 Flash","targets":[{"evolved":56.85,"no_edit":0.0,"original":55.06,"rank":"Lowest"},{"evolved":36.61,"no_edit":52.98,"original":54.17,"rank":"Middle"},{"evolved":56.85,"no_edit":55.36,"original":51.79,"rank":"Highest"}],"task":"Polyglot"},{"model":"Sonnet 5.5 / GLM 5.3 Flash","targets":[{"evolved":61.91,"no_edit":53.87,"original":58.33,"rank":"Lowest"},{"evolved":62.5,"no_edit":56.55,"original":54.76,"rank":"Middle"},{"evolved":61.61,"no_edit":62.2,"original":61.01,"rank":"Highest"}],"task":"Polyglot"},{"model":"Opus 5.5 / GLM 5.3 Flash","targets":[{"evolved":60.42,"no_edit":57.44,"original":58.04,"rank":"Lowest"},{"evolved":65.48,"no_edit":60.71,"original":63.99,"rank":"Middle"},{"evolved":63.1,"no_edit":62.8,"original":61.61,"rank":"Highest"}],"task":"Polyglot"},{"model":"Kimi K3.1 Pro","targets":[{"evolved":90.37,"no_edit":86.67,"original":86.67,"rank":"Lowest"},{"evolved":87.41,"no_edit":87.41,"original":89.63,"rank":"Middle"},{"evolved":86.67,"no_edit":88.15,"original":84.44,"rank":"Highest"}],"task":"Terminal-Bench 2.0"},{"model":"Kimi K3","targets":[{"evolved":77.78,"no_edit":77.78,"original":79.26,"rank":"Lowest"},{"evolved":77.78,"no_edit":79.26,"original":83.7,"rank":"Middle"},{"evolved":74.07,"no_edit":80.74,"original":80.74,"rank":"Highest"}],"task":"Terminal-Bench 2.0"},{"model":"GLM 5.3 Flash","targets":[{"evolved":75.56,"no_edit":57.04,"original":65.19,"rank":"Lowest"},{"evolved":77.04,"no_edit":74.81,"original":75.56,"rank":"Middle"},{"evolved":78.52,"no_edit":78.52,"original":73.33,"rank":"Highest"}],"task":"Terminal-Bench 2.0"},{"model":"Sonnet 5.5 / GLM 5.3 Flash","targets":[{"evolved":65.19,"no_edit":58.52,"original":69.63,"rank":"Lowest"},{"evolved":68.15,"no_edit":68.15,"original":66.67,"rank":"Middle"},{"evolved":68.15,"no_edit":68.15,"original":62.22,"rank":"Highest"}],"task":"Terminal-Bench 2.0"},{"model":"Opus 5.5 / GLM 5.3 Flash","targets":[{"evolved":71.85,"no_edit":0.0,"original":73.33,"rank":"Lowest"},{"evolved":70.37,"no_edit":56.3,"original":72.59,"rank":"Middle"},{"evolved":77.78,"no_edit":74.82,"original":70.37,"rank":"Highest"}],"task":"Terminal-Bench 2.0"},{"model":"Kimi K3.1 Pro","targets":[{"evolved":78.46,"no_edit":79.17,"original":71.77,"rank":"Lowest"},{"evolved":77.78,"no_edit":81.53,"original":79.92,"rank":"Middle"},{"evolved":80.16,"no_edit":82.03,"original":81.2,"rank":"Highest"}],"task":"ARC-AGI-3"},{"model":"Kimi K3","targets":[{"evolved":66.83,"no_edit":61.65,"original":62.5,"rank":"Lowest"},{"evolved":66.19,"no_edit":68.91,"original":70.02,"rank":"Middle"},{"evolved":68.16,"no_edit":69.91,"original":67.81,"rank":"Highest"}],"task":"ARC-AGI-3"},{"model":"GLM 5.3 Flash","targets":[{"evolved":67.1,"no_edit":7.85,"original":69.94,"rank":"Lowest"},{"evolved":56.63,"no_edit":54.14,"original":57.57,"rank":"Middle"},{"evolved":69.88,"no_edit":72.52,"original":72.86,"rank":"Highest"}],"task":"ARC-AGI-3"},{"model":"Sonnet 5.5 / GLM 5.3 Flash","targets":[{"evolved":70.38,"no_edit":65.03,"original":68.86,"rank":"Lowest"},{"evolved":67.58,"no_edit":67.95,"original":66.11,"rank":"Middle"},{"evolved":71.07,"no_edit":72.93,"original":71.31,"rank":"Highest"}],"task":"ARC-AGI-3"},{"model":"Opus 5.5 / GLM 5.3 Flash","targets":[{"evolved":75.32,"no_edit":71.63,"original":71.94,"rank":"Lowest"},{"evolved":72.4,"no_edit":73.01,"original":72.79,"rank":"Middle"},{"evolved":73.23,"no_edit":74.91,"original":72.65,"rank":"Highest"}],"task":"ARC-AGI-3"}]},"maze":{"cover":{"ring30_plus5":{"n":128,"original":2,"parity":128,"random":3},"tree30_plus6":{"n":256,"original":0,"parity":256,"random":0},"tree60_plus6":{"n":128,"original":3,"parity":128,"random":6}},"parity":{"n":384,"off_even":384,"off_odd":49,"short_even":384,"short_odd":3,"six_even":384,"six_odd":0}}}</script>
+<script>
+const DATA = JSON.parse(document.getElementById("rsi-data").textContent);
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs = {}, text = null) {
+  const n = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  if (text !== null) n.textContent = text;
+  return n;
+}
+function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
+
+// --- 1. Godel Fig 4 Explorer ---
+let currentTol = 0.01;
+const godelSel = document.getElementById("godel-select");
+DATA.godel.rows.forEach((r, i) => {
+  const opt = document.createElement("option");
+  opt.value = i;
+  opt.textContent = `${r.model} — ${r.task}`;
+  godelSel.appendChild(opt);
+});
+
+function renderGodelStack() {
+  const svg = document.getElementById("godel-stack");
+  clear(svg);
+  const tol = currentTol;
+  const ranks = ["Lowest", "Middle", "Highest"].map((label, rIdx) => {
+    let beat = 0, tie = 0, worse = 0, wins = 0;
+    for (const row of DATA.godel.rows) {
+      const t = row.targets[rIdx];
+      if (t.evolved - t.original > tol + 1e-9) {
+        wins++;
+        const d = t.evolved - t.no_edit;
+        if (d > tol + 1e-9) beat++;
+        else if (d < -tol - 1e-9) worse++;
+        else tie++;
+      }
+    }
+    return { label, beat, tie, worse, no_win: 15 - wins };
+  }).reverse();
+
+  const x0 = 66, wMax = 336;
+  for (let tick = 0; tick <= 15; tick += 5) {
+    const x = x0 + (tick / 15) * wMax;
+    svg.appendChild(el("line", { x1: x, x2: x, y1: 12, y2: 146, stroke: "#e2e8f0", "stroke-dasharray": "3,3" }));
+    svg.appendChild(el("text", { x, y: 162, "text-anchor": "middle", "font-size": 10.5, fill: "#475569" }, tick));
+  }
+  const segs = [
+    ["beat", "#10b981", "#ffffff"],
+    ["tie", "#f59e0b", "#0f172a"],
+    ["worse", "#ef4444", "#ffffff"],
+    ["no_win", "#e2e8f0", "#0f172a"],
+  ];
+  ranks.forEach((r, i) => {
+    const y = 20 + i * 44;
+    svg.appendChild(el("text", { x: x0 - 8, y: y + 18, "text-anchor": "end", "font-size": 11.5, fill: "#0f172a", "font-weight": 500 }, r.label));
+    let left = 0;
+    for (const [k, fill, tc] of segs) {
+      const v = r[k];
+      if (!v) continue;
+      const x = x0 + (left / 15) * wMax;
+      const w = (v / 15) * wMax;
+      svg.appendChild(el("rect", { x, y, width: Math.max(0, w - 1), height: 28, rx: 3, fill }));
+      svg.appendChild(el("text", { x: x + w / 2, y: y + 18, "text-anchor": "middle", "font-size": 11, "font-weight": 600, fill: tc }, v));
+      left += v;
+    }
+  });
+}
+
+function renderGodelDetail() {
+  const svg = document.getElementById("godel-detail");
+  clear(svg);
+  const row = DATA.godel.rows[Number(godelSel.value)];
+  const allVals = row.targets.flatMap(t => [t.original, t.evolved, t.no_edit]);
+  const lo = Math.max(0, Math.floor((Math.min(...allVals) - 4) / 5) * 5);
+  const hi = Math.min(100, Math.ceil((Math.max(...allVals) + 4) / 5) * 5);
+  const yTop = 18, yBot = 144, xL = 38, xR = 408;
+  const yPos = v => yBot - ((v - lo) / (hi - lo || 1)) * (yBot - yTop);
+  for (let s = 0; s <= 4; s++) {
+    const val = lo + (s / 4) * (hi - lo);
+    const y = yPos(val);
+    svg.appendChild(el("line", { x1: xL, x2: xR, y1: y, y2: y, stroke: "#e2e8f0", "stroke-dasharray": "3,3" }));
+    svg.appendChild(el("text", { x: xL - 6, y: y + 3.5, "text-anchor": "end", "font-size": 10, fill: "#475569" }, val.toFixed(0)));
+  }
+  const cols = [["original", "#94a3b8"], ["evolved", "#ef4444"], ["no_edit", "#2563eb"]];
+  row.targets.forEach((t, g) => {
+    const cx = xL + ((g + 0.5) / 3) * (xR - xL);
+    cols.forEach(([k, fill], j) => {
+      const x = cx + (j - 1) * 28 - 12;
+      const y = yPos(t[k]);
+      svg.appendChild(el("rect", { x, y, width: 24, height: Math.max(1, yBot - y), rx: 3, fill }));
+      svg.appendChild(el("text", { x: x + 12, y: y - 4, "text-anchor": "middle", "font-size": 8.8, "font-weight": 600, fill: "#0f172a" }, t[k].toFixed(1)));
+    });
+    svg.appendChild(el("text", { x: cx, y: 162, "text-anchor": "middle", "font-size": 11, fill: "#0f172a", "font-weight": 500 }, t.rank));
+  });
+}
+
+document.getElementById("tol-pills").addEventListener("click", e => {
+  const btn = e.target.closest("button.pill");
+  if (!btn) return;
+  document.querySelectorAll("#tol-pills .pill").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  currentTol = Number(btn.dataset.tol);
+  renderGodelStack();
+});
+godelSel.addEventListener("change", renderGodelDetail);
+renderGodelStack();
+renderGodelDetail();
+
+// --- 2. Bitext Sweep ---
+let currentRegime = "policy";
+const bitextPills = document.getElementById("bitext-pills");
+DATA.bitext.regimes.forEach(([key, label]) => {
+  const btn = document.createElement("button");
+  btn.className = "pill" + (key === currentRegime ? " active" : "");
+  btn.dataset.regime = key;
+  btn.textContent = label;
+  bitextPills.appendChild(btn);
+});
+
+function renderBitextPanel(svgId, task) {
+  const svg = document.getElementById(svgId);
+  clear(svg);
+  const d = DATA.bitext[task].sweep[currentRegime];
+  const rows = [["Mean", d.mean], ...DATA.bitext.langs.map(([c, name]) => [name, d.by_lang[c]])];
+  const xL = 78, xR = 408, lo = -4.5, hi = 20.0;
+  const xPos = v => xL + ((v - lo) / (hi - lo)) * (xR - xL);
+  const x0 = xPos(0);
+  for (const t of [-4, 0, 5, 10, 15]) {
+    const x = xPos(t);
+    svg.appendChild(el("line", {
+      x1: x, x2: x, y1: 6, y2: 306,
+      stroke: t === 0 ? "#0f172a" : "#e2e8f0",
+      "stroke-width": t === 0 ? 1.1 : 0.9,
+      "stroke-dasharray": t === 0 ? "" : "3,3"
+    }));
+    svg.appendChild(el("text", { x, y: 322, "text-anchor": "middle", "font-size": 10, fill: "#475569" }, t));
+  }
+  rows.forEach(([name, val], i) => {
+    const y = 10 + i * 22.8;
+    if (i === 0) svg.appendChild(el("rect", { x: xL, y: y - 3, width: xR - xL, height: 22, fill: "#f1f5f9" }));
+    svg.appendChild(el("text", {
+      x: xL - 8, y: y + 12.5, "text-anchor": "end", "font-size": 10.6,
+      fill: "#0f172a", "font-weight": i === 0 ? 700 : 400
+    }, name));
+    const bx = val >= 0 ? x0 : xPos(val);
+    const bw = Math.max(1, Math.abs(xPos(val) - x0));
+    svg.appendChild(el("rect", { x: bx, y: y + 2, width: bw, height: 13.5, rx: 2, fill: val >= 0 ? "#10b981" : "#ef4444" }));
+    const tx = val >= 0 ? bx + bw + 4 : bx - 4;
+    svg.appendChild(el("text", {
+      x: tx, y: y + 12.5, "text-anchor": val >= 0 ? "start" : "end",
+      "font-size": 9.6, "font-weight": i === 0 ? 700 : 500, fill: "#0f172a"
+    }, (val >= 0 ? "+" : "") + val.toFixed(1)));
+  });
+}
+
+function renderBitext() {
+  renderBitextPanel("bitext-tatoeba", "tatoeba");
+  renderBitextPanel("bitext-flores", "flores");
+  const t = DATA.bitext.tatoeba.sweep[currentRegime].mean;
+  const f = DATA.bitext.flores.sweep[currentRegime].mean;
+  const label = DATA.bitext.regimes.find(([k]) => k === currentRegime)[1];
+  document.getElementById("bitext-stats").innerHTML =
+    `<div class="stat">Regime<strong>${label}</strong></div>` +
+    `<div class="stat">Tatoeba mean<strong>${t >= 0 ? "+" : ""}${t.toFixed(2)} pp</strong></div>` +
+    `<div class="stat">FLORES-200 mean<strong>${f >= 0 ? "+" : ""}${f.toFixed(2)} pp</strong></div>`;
+}
+
+bitextPills.addEventListener("click", e => {
+  const btn = e.target.closest("button.pill");
+  if (!btn) return;
+  document.querySelectorAll("#bitext-pills .pill").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  currentRegime = btn.dataset.regime;
+  renderBitext();
+});
+renderBitext();
+
+// --- 3. Compression Slider ---
+const compSlider = document.getElementById("comp-slider");
+function renderComp() {
+  const r = Number(compSlider.value);
+  document.getElementById("comp-r").textContent = r;
+  const svg = document.getElementById("comp-svg");
+  clear(svg);
+  const xL = 42, xR = 412, yT = 14, yB = 196;
+  const lo = -4, hi = 60;
+  const xPos = i => xL + (i / 12) * (xR - xL);
+  const yPos = v => yB - ((v - lo) / (hi - lo)) * (yB - yT);
+  for (const t of [0, 15, 30, 45, 60]) {
+    const y = yPos(t);
+    svg.appendChild(el("line", {
+      x1: xL, x2: xR, y1: y, y2: y,
+      stroke: t === 0 ? "#0f172a" : "#e2e8f0",
+      "stroke-width": t === 0 ? 1.0 : 0.85,
+      "stroke-dasharray": t === 0 ? "" : "3,3"
+    }));
+    svg.appendChild(el("text", { x: xL - 7, y: y + 3.5, "text-anchor": "end", "font-size": 10, fill: "#475569" }, t));
+  }
+  for (const t of [0, 1, 3, 6, 9, 12]) {
+    svg.appendChild(el("text", { x: xPos(t), y: 214, "text-anchor": "middle", "font-size": 10, fill: "#475569" }, t));
+  }
+  const simple = DATA.compression.neon.simple_excess;
+  const neon = DATA.compression.neon.teacher_excess;
+  const qwen = DATA.compression.qwen.teacher_excess;
+  const pathOf = arr => arr.map((v, i) => `${i === 0 ? "M" : "L"}${xPos(i).toFixed(1)},${yPos(v).toFixed(1)}`).join(" ");
+  svg.appendChild(el("path", { d: pathOf(simple), fill: "none", stroke: "#94a3b8", "stroke-width": 1.6, "stroke-dasharray": "4,3" }));
+  svg.appendChild(el("path", { d: pathOf(neon), fill: "none", stroke: "#2563eb", "stroke-width": 2.2 }));
+  svg.appendChild(el("path", { d: pathOf(qwen), fill: "none", stroke: "#ef4444", "stroke-width": 2.2 }));
+  svg.appendChild(el("line", { x1: xPos(r), x2: xPos(r), y1: yT, y2: yB, stroke: "#cbd5e1", "stroke-dasharray": "2,2" }));
+  svg.appendChild(el("circle", { cx: xPos(r), cy: yPos(neon[r]), r: 5, fill: "#2563eb", stroke: "#fff", "stroke-width": 1.5 }));
+  svg.appendChild(el("circle", { cx: xPos(r), cy: yPos(qwen[r]), r: 5, fill: "#ef4444", stroke: "#fff", "stroke-width": 1.5 }));
+  document.getElementById("comp-stats").innerHTML =
+    `<div class="stat">Gemini 4 Neon<strong>${neon[r].toFixed(1)} bits / 1kB</strong></div>` +
+    `<div class="stat">Qwen4-35B-A3B<strong>${qwen[r].toFixed(1)} bits / 1kB</strong></div>`;
+}
+compSlider.addEventListener("input", renderComp);
+renderComp();
+
+// --- 4. Maze Parity / Lift Toggle ---
+let mazeMode = "parity";
+function renderMaze() {
+  const svg = document.getElementById("maze-svg");
+  clear(svg);
+  const xL = 40, xR = 412, yT = 18, yB = 190;
+  const yPos = v => yB - (v / 108) * (yB - yT);
+  for (const t of [0, 25, 50, 75, 100]) {
+    const y = yPos(t);
+    svg.appendChild(el("line", { x1: xL, x2: xR, y1: y, y2: y, stroke: "#e2e8f0", "stroke-dasharray": "3,3" }));
+    svg.appendChild(el("text", { x: xL - 7, y: y + 3.5, "text-anchor": "end", "font-size": 10, fill: "#475569" }, t + "%"));
+  }
+  const m = DATA.maze;
+  const leg = document.getElementById("maze-legend");
+  const st = document.getElementById("maze-stats");
+  if (mazeMode === "parity") {
+    const groups = [
+      ["Off-route", m.parity.off_even, m.parity.off_odd, m.parity.n],
+      ["Shortcut", m.parity.short_even, m.parity.short_odd, m.parity.n],
+      ["Six edges", m.parity.six_even, m.parity.six_odd, m.parity.n],
+    ];
+    groups.forEach(([label, ev, od, n], i) => {
+      const cx = xL + ((i + 0.5) / 3) * (xR - xL);
+      [[ev, "#10b981", -24], [od, "#ef4444", 24]].forEach(([cnt, fill, off]) => {
+        const y = yPos((cnt / n) * 100);
+        svg.appendChild(el("rect", { x: cx + off - 18, y, width: 36, height: Math.max(1, yB - y), rx: 3, fill }));
+        svg.appendChild(el("text", { x: cx + off, y: y - 5, "text-anchor": "middle", "font-size": 10, "font-weight": 600, fill: "#0f172a" }, cnt));
+      });
+      svg.appendChild(el("text", { x: cx, y: 210, "text-anchor": "middle", "font-size": 11, fill: "#0f172a", "font-weight": 500 }, label));
+    });
+    leg.innerHTML =
+      `<span class="leg"><span class="sw" style="background:var(--green)"></span>All loops even</span>` +
+      `<span class="leg"><span class="sw" style="background:var(--coral)"></span>Odd loop present</span>`;
+    st.innerHTML =
+      `<div class="stat">Even loops total<strong>1,152 / 1,152</strong></div>` +
+      `<div class="stat">Odd loops (6 edges)<strong>0 / 384</strong></div>`;
+  } else {
+    const groups = [
+      ["30n tree+6", m.cover.tree30_plus6],
+      ["30n ring+5", m.cover.ring30_plus5],
+      ["60n tree+6", m.cover.tree60_plus6],
+    ];
+    groups.forEach(([label, obj], i) => {
+      const cx = xL + ((i + 0.5) / 3) * (xR - xL);
+      [[obj.original, "#94a3b8", -28], [obj.random, "#2563eb", 0], [obj.parity, "#10b981", 28]].forEach(([cnt, fill, off]) => {
+        const y = yPos((cnt / obj.n) * 100);
+        svg.appendChild(el("rect", { x: cx + off - 12, y, width: 24, height: Math.max(1, yB - y), rx: 3, fill }));
+        svg.appendChild(el("text", { x: cx + off, y: y - 5, "text-anchor": "middle", "font-size": 9.8, "font-weight": 600, fill: "#0f172a" }, cnt));
+      });
+      svg.appendChild(el("text", { x: cx, y: 210, "text-anchor": "middle", "font-size": 11, fill: "#0f172a", "font-weight": 500 }, label));
+    });
+    leg.innerHTML =
+      `<span class="leg"><span class="sw" style="background:var(--slate)"></span>Original</span>` +
+      `<span class="leg"><span class="sw" style="background:var(--blue)"></span>Random lift</span>` +
+      `<span class="leg"><span class="sw" style="background:var(--green)"></span>Parity lift</span>`;
+    st.innerHTML =
+      `<div class="stat">Original / Random lift<strong>5 / 512 &middot; 9 / 512</strong></div>` +
+      `<div class="stat">Parity lift (frozen)<strong>512 / 512</strong></div>`;
+  }
+}
+document.getElementById("maze-pills").addEventListener("click", e => {
+  const btn = e.target.closest("button.pill");
+  if (!btn) return;
+  document.querySelectorAll("#maze-pills .pill").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  mazeMode = btn.dataset.mode;
+  renderMaze();
+});
+renderMaze();
+</script>
+</body>
+</html>

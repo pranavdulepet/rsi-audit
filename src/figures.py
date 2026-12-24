@@ -93,14 +93,6 @@ def make_fig1(out_dir: Path | None = None) -> tuple[Path, Path]:
 
 def make_fig2(out_dir: Path | None = None) -> tuple[Path, Path]:
     f = metrics.frontier_metrics()
-    label_map = {
-        "starter": "Starter",
-        "astra-first": "Astra 1st edit",
-        "astra-original": "Original prompt",
-        "astra-revised": "Self-revised prompt",
-        "astra-random": "Random prompt (raw)",
-        "human-simple": "Human packer",
-    }
 
     fig, (ax1, ax2) = plt.subplots(
         1, 2, figsize=(8.4, 3.15), gridspec_kw={"width_ratios": [1.42, 1.0], "wspace": 0.33}
@@ -108,7 +100,7 @@ def make_fig2(out_dir: Path | None = None) -> tuple[Path, Path]:
 
     # Panel (a): ROADEF Glass Utilization %
     keys = [k for k, _ in f["glass_methods"]]
-    names = [label_map[k] for k in keys]
+    names = [n for _, n in f["glass_methods"]]
     y = np.arange(len(keys))[::-1]
     h = 0.36
     vb = [f["glass"]["B"][k] for k in keys]
