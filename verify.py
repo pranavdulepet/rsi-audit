@@ -34,6 +34,9 @@ def check_metrics() -> list[tuple[str, str]]:
     assert abs(ex["original"] - 71.73) < 0.02
     assert abs(ex["evolved"] - 74.11) < 0.02
     assert abs(ex["no_edit"] - 75.00) < 0.02
+    assert abs(ex["other_tied"]["original"] - 72.92) < 0.02
+    assert abs(ex["other_tied"]["evolved"] - 72.92) < 0.02
+    assert abs(ex["other_tied"]["no_edit"] - 75.00) < 0.02
     totals = tuple(sum(row[key] for row in g["by_tol"][0.01]) for key in ("wins", "beat", "tie", "worse"))
     assert totals == (27, 16, 3, 8)
     hi_001 = g["by_tol"][0.01][2]
@@ -68,7 +71,14 @@ def check_metrics() -> list[tuple[str, str]]:
     for writer, expected in (("astra", (1, 32, 19, 1)), ("qwen", (34, 12, 7, 0))):
         row = f["writing"][writer]
         assert tuple(row["judge_" + key] for key in ("wins", "losses", "ties", "missing")) == expected
-    checks.append(("Editing", "Glass random arm kept first edit. Writing preferences exclude missing votes."))
+    assert abs(f["glass_val"]["astra-random"] - 78.03) < 0.02
+    assert abs(f["glass_val"]["astra-first"] - 79.03) < 0.02
+    assert f["glass_val"]["qwen-revised"] == 0.0
+    assert f["glass_qwen"]["B"]["raw_revised"] == 0.0
+    assert f["glass_qwen"]["X"]["raw_revised"] == 0.0
+    assert abs(f["glass_qwen"]["B"]["deployed_revised"] - 36.0249) < 0.01
+    assert abs(f["glass_qwen"]["X"]["deployed_revised"] - 25.5546) < 0.01
+    checks.append(("Editing", "Glass val 78.03 vs 79.03 & Qwen rollback; Writing missing vote separated."))
 
     # 3. Bitext negative-sampling reversal
     b = metrics.bitext_metrics()
@@ -82,7 +92,14 @@ def check_metrics() -> list[tuple[str, str]]:
             if b[task]["hard_by_lang"][lang] > 0 and b[task]["rand_by_lang"][lang] < 0:
                 flips += 1
     assert flips == 24, f"Expected 24/24 reversals, got {flips}"
-    checks.append(("Bitext reversal", "Tatoeba +7.84->-0.94, FLORES +7.74->-1.39; 24/24 language-task sign flips"))
+    assert abs(b["tatoeba"]["zero_mean"] - 0.32) < 0.02
+    assert abs(b["flores"]["zero_mean"] - 0.43) < 0.02
+    bw = b["weights"]
+    assert abs(bw["hard_updated"] - (-1.02)) < 0.02
+    assert abs(bw["hard_interrupted"] - (-6.69)) < 0.02
+    assert abs(bw["random_updated"] - 11.35) < 0.02
+    assert abs(bw["random_interrupted"] - 7.88) < 0.02
+    checks.append(("Bitext reversal", "Tatoeba +7.84->-0.94, FLORES +7.74->-1.39; 24/24 flips; dict wt -1.02/-6.69 vs +11.35/+7.88"))
 
     # 4. Lossless compression exploration
     c = metrics.compression_metrics()
@@ -97,7 +114,12 @@ def check_metrics() -> list[tuple[str, str]]:
     assert abs(c["explore"]["neon"]["teacher_excess"][1] - 8.05) < 0.1
     assert abs(c["explore"]["qwen"]["teacher_excess"][0] - 55.04) < 0.1
     assert abs(c["explore"]["qwen"]["teacher_excess"][1] - 11.75) < 0.1
-    checks.append(("Compression", "random repairs 3.090, random lessons 2.6757; 1-rand drop 32.2->8.1 (Gemini), 55.0->11.7 (Qwen)"))
+    assert abs(c["states"]["neon"]["r0_mean"] - 78.5) < 0.5
+    assert abs(c["states"]["qwen"]["r0_mean"] - 84.17) < 0.5
+    assert abs(c["states"]["neon"]["r12_mean"] - 499.1) < 0.5
+    assert abs(c["recipe_exploration"]["neon"] - 0.25) < 1e-6
+    assert abs(c["recipe_exploration"]["qwen"] - 0.18) < 1e-6
+    checks.append(("Compression", "3.090 rand repairs, 2.6757 rand lessons; states 79/84->499; 1-rand drop verified"))
 
     # 5. Longest-run string decomposition
     r = metrics.runlength_metrics()
@@ -131,7 +153,14 @@ def check_metrics() -> list[tuple[str, str]]:
     assert m["blind_learned_primary"] == [384, 384, 384]
     assert m["blind_uniform_primary"] == [384, 384, 384]
     assert abs(m["blind_learned_long_odd_pct"] - 11.98) < 0.02
-    checks.append(("Maze RSI/parity", "89,088/89,088 (refreshed 89,085, frozen 53,218); odd 49/3/0 vs even 384; lift 512/512"))
+    assert m["yields"]["refreshed"]["accepted"] == 27542
+    assert m["yields"]["refreshed"]["candidates"] == 27648
+    assert m["yields"]["frozen"]["accepted"] == 4666
+    assert m["yields"]["frozen"]["candidates"] == 27648
+    assert abs(m["yields"]["refreshed"]["rate_pct"] - 99.62) < 0.02
+    assert abs(m["yields"]["frozen"]["rate_pct"] - 16.88) < 0.02
+    assert m["new_parents_odd"] == [0, 0, 0, 0, 2, 125, 128, 128]
+    checks.append(("Maze RSI/parity", "89,088/89,088; yields 99.62% vs 16.88%; 8-net 5<=2 & 3 at 125/128/128; lift 512/512"))
 
     return checks
 

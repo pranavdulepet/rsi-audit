@@ -186,6 +186,7 @@ def make_fig3(out_dir: Path | None = None) -> tuple[Path, Path]:
     ax1.set_yticks(y, row_labels)
     handles, labels = ax1.get_legend_handles_labels()
     fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.54, 1.035), ncol=2, handlelength=1.2)
+    fig.text(0.02, -0.05, "Six paired draws per language on 12 held-out languages; positive pairs stay fixed within each history.", fontsize=7.8, color=MUTED)
 
     return save_figure(fig, "fig3_bitext_reversal", out_dir)
 
@@ -195,7 +196,7 @@ def make_fig4(out_dir: Path | None = None) -> tuple[Path, Path]:
     r = metrics.runlength_metrics()
 
     fig, (ax1, ax2) = plt.subplots(
-        1, 2, figsize=(8.5, 3.1), gridspec_kw={"width_ratios": [1.08, 1.24], "wspace": 0.31}
+        1, 2, figsize=(8.9, 3.15), gridspec_kw={"width_ratios": [1.0, 1.38], "wspace": 0.29}
     )
 
     # Panel (a): Compression excess bits/1,000B vs random examples per block
@@ -212,12 +213,13 @@ def make_fig4(out_dir: Path | None = None) -> tuple[Path, Path]:
     style_grid(ax1, "y")
     ax1.legend(loc="upper right", handlelength=1.5)
 
-    # Panel (b): Longest-run 2x2 fresh-student decomposition + OOD collapse
+    # Panel (b): Longest-run 2x2 fresh-student decomposition + separate refreshed model anchor & shifts
     labels = [
         "Early sel.\nEarly lbl.",
         "Late sel.\nEarly lbl.",
         "Early sel.\nLate lbl.",
         "Late sel.\nLate lbl.",
+        "Uniform",
         "Sticky\ndigits",
         "Near-tie\ncases",
     ]
@@ -226,15 +228,16 @@ def make_fig4(out_dir: Path | None = None) -> tuple[Path, Path]:
         r["crossed"]["10"],
         r["crossed"]["01"],
         r["crossed"]["11"],
+        r["refreshed_uniform"],
         r["refreshed_sticky"],
         r["refreshed_boundary"],
     ]
-    colors = [SLATE, AMBER, GREEN, BLUE, CORAL, CORAL]
+    colors = [SLATE, AMBER, GREEN, BLUE, GREEN, CORAL, CORAL]
     x = np.arange(len(labels))
     bars = ax2.bar(x, vals, width=0.62, color=colors)
     ax2.axvline(3.5, color="#CBD5E1", linestyle=":", linewidth=1.1)
     ax2.set_xticks(x, labels)
-    ax2.tick_params(axis="x", labelsize=7.4)
+    ax2.tick_params(axis="x", labelsize=7.1)
     ax2.set_ylim(0, 115)
     ax2.set_yticks([0, 20, 40, 60, 80, 100])
     ax2.set_ylabel("Exact match (%)")
@@ -247,14 +250,14 @@ def make_fig4(out_dir: Path | None = None) -> tuple[Path, Path]:
             f"{v:.1f}",
             ha="center",
             va="bottom",
-            fontsize=7.6,
+            fontsize=7.3,
             fontweight="semibold",
             color=DARK,
         )
-    ax2.text(1.5, 111.0, "Fresh-student cross", ha="center", va="top", fontsize=7.5, color=MUTED)
-    ax2.text(4.5, 111.0, "Separate model", ha="center", va="top", fontsize=7.5, color=MUTED)
+    ax2.text(1.5, 111.0, "Fresh-student cross", ha="center", va="top", fontsize=7.4, color=MUTED)
+    ax2.text(5.0, 111.0, "Refreshed model", ha="center", va="top", fontsize=7.4, color=MUTED)
 
-    fig.text(0.02, -0.14, "Zero is direct simple-first. The dashed line uses simple-first to teach a student with the Gemini settings.", fontsize=8, color=MUTED)
+    fig.text(0.02, -0.14, "Zero is direct simple-first. The dashed line uses simple-first lessons with the Gemini settings. Right panel averages six seeds.", fontsize=7.8, color=MUTED)
     return save_figure(fig, "fig4_compression_and_labels", out_dir)
 
 
@@ -302,6 +305,7 @@ def make_fig5(out_dir: Path | None = None) -> tuple[Path, Path]:
     ax2.set_title("(b) Repair with frozen weights", loc="left")
     style_grid(ax2, "y")
     ax2.legend(loc="upper center", bbox_to_anchor=(0.48, -0.24), ncol=3, columnspacing=1.0, handlelength=1.1)
+    fig.text(0.02, -0.34, "Left: 384 paired graphs per bar. Right: frozen ensemble on 256, 128 and 128 graphs, two calls each.", fontsize=7.8, color=MUTED)
 
     return save_figure(fig, "fig5_maze_parity_cliff", out_dir)
 

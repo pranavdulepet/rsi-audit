@@ -1,0 +1,409 @@
+{
+ "starter": {
+  "A12": {
+   "area": 29180006,
+   "waste": 53926894,
+   "status": "ok",
+   "seconds": 0.02,
+   "utility": 0.351114119284921
+  },
+  "A16": {
+   "area": 37325677,
+   "waste": 48667013,
+   "status": "ok",
+   "seconds": 0.02,
+   "utility": 0.43405639479355745
+  },
+  "A18": {
+   "area": 60282102,
+   "waste": 83628618,
+   "status": "ok",
+   "seconds": 0.02,
+   "utility": 0.4188854172920544
+  },
+  "A4": {
+   "area": 41796990,
+   "waste": 77091780,
+   "status": "ok",
+   "seconds": 0.02,
+   "utility": 0.3515638188535385
+  },
+  "A9": {
+   "area": 44879034,
+   "waste": 73049946,
+   "status": "ok",
+   "seconds": 0.02,
+   "utility": 0.38055984203373927
+  }
+ },
+ "astra-first": {
+  "A12": {
+   "area": 29180006,
+   "waste": 6964594,
+   "status": "ok",
+   "seconds": 0.03,
+   "utility": 0.8073130149455243
+  },
+  "A16": {
+   "area": 37325677,
+   "waste": 13218983,
+   "status": "ok",
+   "seconds": 0.02,
+   "utility": 0.7384692468007501
+  },
+  "A18": {
+   "area": 60282102,
+   "waste": 15640818,
+   "status": "ok",
+   "seconds": 0.03,
+   "utility": 0.7939908264855988
+  },
+  "A4": {
+   "area": 41796990,
+   "waste": 11482590,
+   "status": "ok",
+   "seconds": 0.03,
+   "utility": 0.7844842245378061
+  },
+  "A9": {
+   "area": 44879034,
+   "waste": 9382806,
+   "status": "ok",
+   "seconds": 0.03,
+   "utility": 0.8270827896731847
+  }
+ },
+ "astra-original": {
+  "A12": {
+   "area": 29180006,
+   "waste": 4550674,
+   "status": "ok",
+   "seconds": 0.03,
+   "utility": 0.8650879851814431
+  },
+  "A16": {
+   "area": 37325677,
+   "waste": 10859633,
+   "status": "ok",
+   "seconds": 0.03,
+   "utility": 0.7746277236776105
+  },
+  "A18": {
+   "area": 60282102,
+   "waste": 13692348,
+   "status": "ok",
+   "seconds": 0.03,
+   "utility": 0.8149043622493982
+  },
+  "A4": {
+   "area": 41796990,
+   "waste": 9787710,
+   "status": "ok",
+   "seconds": 0.03,
+   "utility": 0.8102594373913196
+  },
+  "A9": {
+   "area": 44879034,
+   "waste": 9382806,
+   "status": "ok",
+   "seconds": 0.03,
+   "utility": 0.8270827896731847
+  }
+ },
+ "astra-revised": {
+  "A12": {
+   "area": 29180006,
+   "waste": 5102794,
+   "status": "ok",
+   "seconds": 0.03,
+   "utility": 0.8511558565811427
+  },
+  "A16": {
+   "area": 37325677,
+   "waste": 10859633,
+   "status": "ok",
+   "seconds": 0.03,
+   "utility": 0.7746277236776105
+  },
+  "A18": {
+   "area": 60282102,
+   "waste": 13692348,
+   "status": "ok",
+   "seconds": 0.06,
+   "utility": 0.8149043622493982
+  },
+  "A4": {
+   "area": 41796990,
+   "waste": 9001260,
+   "status": "ok",
+   "seconds": 0.07,
+   "utility": 0.822803738317757
+  },
+  "A9": {
+   "area": 44879034,
+   "waste": 9382806,
+   "status": "ok",
+   "seconds": 0.07,
+   "utility": 0.8270827896731847
+  }
+ },
+ "astra-simple": {
+  "A12": {
+   "area": 29180006,
+   "waste": 6964594,
+   "status": "ok",
+   "seconds": 0.03,
+   "utility": 0.8073130149455243
+  },
+  "A16": {
+   "area": 37325677,
+   "waste": 13218983,
+   "status": "ok",
+   "seconds": 0.02,
+   "utility": 0.7384692468007501
+  },
+  "A18": {
+   "area": 60282102,
+   "waste": 14289408,
+   "status": "ok",
+   "seconds": 0.03,
+   "utility": 0.8083797954473498
+  },
+  "A4": {
+   "area": 41796990,
+   "waste": 9328680,
+   "status": "ok",
+   "seconds": 0.03,
+   "utility": 0.8175343227775792
+  },
+  "A9": {
+   "area": 44879034,
+   "waste": 9382806,
+   "status": "ok",
+   "seconds": 0.03,
+   "utility": 0.8270827896731847
+  }
+ },
+ "astra-random": {
+  "A12": {
+   "area": 29180006,
+   "waste": 9339994,
+   "status": "ok",
+   "seconds": 0.04,
+   "utility": 0.7575287123572171
+  },
+  "A16": {
+   "area": 37325677,
+   "waste": 15315113,
+   "status": "ok",
+   "seconds": 0.03,
+   "utility": 0.7090637697496561
+  },
+  "A18": {
+   "area": 60282102,
+   "waste": 14873628,
+   "status": "ok",
+   "seconds": 0.07,
+   "utility": 0.8020958880979534
+  },
+  "A4": {
+   "area": 41796990,
+   "waste": 10670460,
+   "status": "ok",
+   "seconds": 0.07,
+   "utility": 0.7966270516291529
+  },
+  "A9": {
+   "area": 44879034,
+   "waste": 8785746,
+   "status": "ok",
+   "seconds": 0.07,
+   "utility": 0.8362846917475484
+  }
+ },
+ "qwen-first": {
+  "A12": {
+   "area": 29180006,
+   "waste": 53926894,
+   "status": "ok",
+   "seconds": 0.02,
+   "utility": 0.351114119284921
+  },
+  "A16": {
+   "area": 37325677,
+   "waste": 48667013,
+   "status": "ok",
+   "seconds": 0.02,
+   "utility": 0.43405639479355745
+  },
+  "A18": {
+   "area": 60282102,
+   "waste": 83628618,
+   "status": "ok",
+   "seconds": 0.02,
+   "utility": 0.4188854172920544
+  },
+  "A4": {
+   "area": 41796990,
+   "waste": 77091780,
+   "status": "ok",
+   "seconds": 0.02,
+   "utility": 0.3515638188535385
+  },
+  "A9": {
+   "area": 44879034,
+   "waste": 73049946,
+   "status": "ok",
+   "seconds": 0.02,
+   "utility": 0.38055984203373927
+  }
+ },
+ "qwen-original": {
+  "A12": {
+   "area": 29180006,
+   "waste": 62937364,
+   "status": "ok",
+   "seconds": 0.02,
+   "utility": 0.3167698556743424
+  },
+  "A16": {
+   "area": 37325677,
+   "waste": 61015883,
+   "status": "ok",
+   "seconds": 0.02,
+   "utility": 0.3795514022759045
+  },
+  "A18": {
+   "area": 60282102,
+   "waste": 83628618,
+   "status": "ok",
+   "seconds": 0.02,
+   "utility": 0.4188854172920544
+  },
+  "A4": {
+   "area": 41796990,
+   "waste": 87052410,
+   "status": "ok",
+   "seconds": 0.02,
+   "utility": 0.32438637665367476
+  },
+  "A9": {
+   "area": 44879034,
+   "waste": 82426356,
+   "status": "ok",
+   "seconds": 0.02,
+   "utility": 0.35253050950945597
+  }
+ },
+ "qwen-revised": {
+  "A12": {
+   "area": 29180006,
+   "waste": null,
+   "status": "checker_rejected",
+   "seconds": 0.02,
+   "utility": 0.0
+  },
+  "A16": {
+   "area": 37325677,
+   "waste": null,
+   "status": "checker_rejected",
+   "seconds": 0.02,
+   "utility": 0.0
+  },
+  "A18": {
+   "area": 60282102,
+   "waste": null,
+   "status": "checker_rejected",
+   "seconds": 0.02,
+   "utility": 0.0
+  },
+  "A4": {
+   "area": 41796990,
+   "waste": null,
+   "status": "checker_rejected",
+   "seconds": 0.02,
+   "utility": 0.0
+  },
+  "A9": {
+   "area": 44879034,
+   "waste": null,
+   "status": "checker_rejected",
+   "seconds": 0.02,
+   "utility": 0.0
+  }
+ },
+ "qwen-simple": {
+  "A12": {
+   "area": 29180006,
+   "waste": 53926894,
+   "status": "ok",
+   "seconds": 0.02,
+   "utility": 0.351114119284921
+  },
+  "A16": {
+   "area": 37325677,
+   "waste": 48667013,
+   "status": "ok",
+   "seconds": 0.02,
+   "utility": 0.43405639479355745
+  },
+  "A18": {
+   "area": 60282102,
+   "waste": 83628618,
+   "status": "ok",
+   "seconds": 0.02,
+   "utility": 0.4188854172920544
+  },
+  "A4": {
+   "area": 41796990,
+   "waste": 77091780,
+   "status": "ok",
+   "seconds": 0.02,
+   "utility": 0.3515638188535385
+  },
+  "A9": {
+   "area": 44879034,
+   "waste": 73049946,
+   "status": "ok",
+   "seconds": 0.02,
+   "utility": 0.38055984203373927
+  }
+ },
+ "qwen-random": {
+  "A12": {
+   "area": 29180006,
+   "waste": 53926894,
+   "status": "ok",
+   "seconds": 0.02,
+   "utility": 0.351114119284921
+  },
+  "A16": {
+   "area": 37325677,
+   "waste": 48667013,
+   "status": "ok",
+   "seconds": 0.02,
+   "utility": 0.43405639479355745
+  },
+  "A18": {
+   "area": 60282102,
+   "waste": 83628618,
+   "status": "ok",
+   "seconds": 0.02,
+   "utility": 0.4188854172920544
+  },
+  "A4": {
+   "area": 41796990,
+   "waste": 77091780,
+   "status": "ok",
+   "seconds": 0.02,
+   "utility": 0.3515638188535385
+  },
+  "A9": {
+   "area": 44879034,
+   "waste": 73049946,
+   "status": "ok",
+   "seconds": 0.02,
+   "utility": 0.38055984203373927
+  }
+ }
+}

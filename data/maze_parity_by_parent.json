@@ -1,0 +1,104 @@
+{
+  "n_per_cell": 128,
+  "hits": {
+    "41": {
+      "tree": 128,
+      "off_even": 128,
+      "off_odd": 32,
+      "short_even": 128,
+      "short_odd": 1,
+      "six_even": 128,
+      "six_one_odd": 1
+    },
+    "42": {
+      "tree": 128,
+      "off_even": 128,
+      "off_odd": 18,
+      "short_even": 128,
+      "short_odd": 0,
+      "six_even": 128,
+      "six_one_odd": 1
+    },
+    "43": {
+      "tree": 128,
+      "off_even": 128,
+      "off_odd": 0,
+      "short_even": 128,
+      "short_odd": 0,
+      "six_even": 128,
+      "six_one_odd": 0
+    },
+    "501": {
+      "tree": 128,
+      "off_even": 128,
+      "off_odd": 50,
+      "short_even": 128,
+      "short_odd": 9,
+      "six_even": 128,
+      "six_one_odd": 2
+    },
+    "502": {
+      "tree": 128,
+      "off_even": 128,
+      "off_odd": 33,
+      "short_even": 128,
+      "short_odd": 0,
+      "six_even": 128,
+      "six_one_odd": 0
+    },
+    "503": {
+      "tree": 128,
+      "off_even": 128,
+      "off_odd": 128,
+      "short_even": 128,
+      "short_odd": 125,
+      "six_even": 125,
+      "six_one_odd": 125
+    },
+    "504": {
+      "tree": 128,
+      "off_even": 128,
+      "off_odd": 128,
+      "short_even": 128,
+      "short_odd": 128,
+      "six_even": 128,
+      "six_one_odd": 128
+    },
+    "505": {
+      "tree": 128,
+      "off_even": 128,
+      "off_odd": 3,
+      "short_even": 128,
+      "short_odd": 0,
+      "six_even": 128,
+      "six_one_odd": 0
+    },
+    "506": {
+      "tree": 128,
+      "off_even": 128,
+      "off_odd": 27,
+      "short_even": 128,
+      "short_odd": 3,
+      "six_even": 128,
+      "six_one_odd": 0
+    },
+    "507": {
+      "tree": 128,
+      "off_even": 128,
+      "off_odd": 128,
+      "short_even": 128,
+      "short_odd": 126,
+      "six_even": 128,
+      "six_one_odd": 128
+    },
+    "508": {
+      "tree": 128,
+      "off_even": 128,
+      "off_odd": 0,
+      "short_even": 128,
+      "short_odd": 0,
+      "six_even": 128,
+      "six_one_odd": 0
+    }
+  }
+}

@@ -1,0 +1,715 @@
+{
+  "seeds": [
+    "41",
+    "42",
+    "43"
+  ],
+  "arms": {
+    "refreshed": {
+      "accepted": 27542,
+      "candidates": 27648,
+      "accept_rate": 0.9961660879629629,
+      "supervised_node_and_eos_tokens": 1496579,
+      "by_seed": {
+        "41": {
+          "accepted": 9151,
+          "candidates": 9216,
+          "supervised_node_and_eos_tokens": 499489,
+          "rounds": [
+            {
+              "hop": 10,
+              "candidates": 512,
+              "accepted": 492,
+              "supervised_node_and_eos_tokens": 19801
+            },
+            {
+              "hop": 11,
+              "candidates": 512,
+              "accepted": 493,
+              "supervised_node_and_eos_tokens": 20539
+            },
+            {
+              "hop": 12,
+              "candidates": 512,
+              "accepted": 495,
+              "supervised_node_and_eos_tokens": 21379
+            },
+            {
+              "hop": 13,
+              "candidates": 512,
+              "accepted": 504,
+              "supervised_node_and_eos_tokens": 22471
+            },
+            {
+              "hop": 14,
+              "candidates": 512,
+              "accepted": 511,
+              "supervised_node_and_eos_tokens": 23402
+            },
+            {
+              "hop": 15,
+              "candidates": 512,
+              "accepted": 512,
+              "supervised_node_and_eos_tokens": 24282
+            },
+            {
+              "hop": 16,
+              "candidates": 512,
+              "accepted": 512,
+              "supervised_node_and_eos_tokens": 25382
+            },
+            {
+              "hop": 17,
+              "candidates": 512,
+              "accepted": 512,
+              "supervised_node_and_eos_tokens": 26315
+            },
+            {
+              "hop": 18,
+              "candidates": 512,
+              "accepted": 512,
+              "supervised_node_and_eos_tokens": 27101
+            },
+            {
+              "hop": 19,
+              "candidates": 512,
+              "accepted": 512,
+              "supervised_node_and_eos_tokens": 28150
+            },
+            {
+              "hop": 20,
+              "candidates": 512,
+              "accepted": 512,
+              "supervised_node_and_eos_tokens": 29156
+            },
+            {
+              "hop": 21,
+              "candidates": 512,
+              "accepted": 512,
+              "supervised_node_and_eos_tokens": 30198
+            },
+            {
+              "hop": 22,
+              "candidates": 512,
+              "accepted": 512,
+              "supervised_node_and_eos_tokens": 31153
+            },
+            {
+              "hop": 23,
+              "candidates": 512,
+              "accepted": 512,
+              "supervised_node_and_eos_tokens": 32007
+            },
+            {
+              "hop": 24,
+              "candidates": 512,
+              "accepted": 512,
+              "supervised_node_and_eos_tokens": 33147
+            },
+            {
+              "hop": 25,
+              "candidates": 512,
+              "accepted": 512,
+              "supervised_node_and_eos_tokens": 33980
+            },
+            {
+              "hop": 26,
+              "candidates": 512,
+              "accepted": 512,
+              "supervised_node_and_eos_tokens": 34997
+            },
+            {
+              "hop": 27,
+              "candidates": 512,
+              "accepted": 512,
+              "supervised_node_and_eos_tokens": 36029
+            }
+          ]
+        },
+        "42": {
+          "accepted": 9207,
+          "candidates": 9216,
+          "supervised_node_and_eos_tokens": 498850,
+          "rounds": [
+            {
+              "hop": 10,
+              "candidates": 512,
+              "accepted": 508,
+              "supervised_node_and_eos_tokens": 19760
+            },
+            {
+              "hop": 11,
+              "candidates": 512,
+              "accepted": 512,
+              "supervised_node_and_eos_tokens": 20396
+            },
+            {
+              "hop": 12,
+              "candidates": 512,
+              "accepted": 510,
+              "supervised_node_and_eos_tokens": 21463
+            },
+            {
+              "hop": 13,
+              "candidates": 512,
+              "accepted": 511,
+              "supervised_node_and_eos_tokens": 22444
+            },
+            {
+              "hop": 14,
+              "candidates": 512,
+              "accepted": 512,
+              "supervised_node_and_eos_tokens": 23401
+            },
+            {
+              "hop": 15,
+              "candidates": 512,
+              "accepted": 512,
+              "supervised_node_and_eos_tokens": 24371
+            },
+            {
+              "hop": 16,
+              "candidates": 512,
+              "accepted": 512,
+              "supervised_node_and_eos_tokens": 25286
+            },
+            {
+              "hop": 17,
+              "candidates": 512,
+              "accepted": 511,
+              "supervised_node_and_eos_tokens": 26158
+            },
+            {
+              "hop": 18,
+              "candidates": 512,
+              "accepted": 511,
+              "supervised_node_and_eos_tokens": 27156
+            },
+            {
+              "hop": 19,
+              "candidates": 512,
+              "accepted": 512,
+              "supervised_node_and_eos_tokens": 28129
+            },
+            {
+              "hop": 20,
+              "candidates": 512,
+              "accepted": 512,
+              "supervised_node_and_eos_tokens": 29157
+            },
+            {
+              "hop": 21,
+              "candidates": 512,
+              "accepted": 512,
+              "supervised_node_and_eos_tokens": 30229
+            },
+            {
+              "hop": 22,
+              "candidates": 512,
+              "accepted": 512,
+              "supervised_node_and_eos_tokens": 30953
+            },
+            {
+              "hop": 23,
+              "candidates": 512,
+              "accepted": 512,
+              "supervised_node_and_eos_tokens": 32163
+            },
+            {
+              "hop": 24,
+              "candidates": 512,
+              "accepted": 512,
+              "supervised_node_and_eos_tokens": 33034
+            },
+            {
+              "hop": 25,
+              "candidates": 512,
+              "accepted": 512,
+              "supervised_node_and_eos_tokens": 33998
+            },
+            {
+              "hop": 26,
+              "candidates": 512,
+              "accepted": 512,
+              "supervised_node_and_eos_tokens": 34946
+            },
+            {
+              "hop": 27,
+              "candidates": 512,
+              "accepted": 512,
+              "supervised_node_and_eos_tokens": 35806
+            }
+          ]
+        },
+        "43": {
+          "accepted": 9184,
+          "candidates": 9216,
+          "supervised_node_and_eos_tokens": 498240,
+          "rounds": [
+            {
+              "hop": 10,
+              "candidates": 512,
+              "accepted": 498,
+              "supervised_node_and_eos_tokens": 19780
+            },
+            {
+              "hop": 11,
+              "candidates": 512,
+              "accepted": 512,
+              "supervised_node_and_eos_tokens": 20470
+            },
+            {
+              "hop": 12,
+              "candidates": 512,
+              "accepted": 506,
+              "supervised_node_and_eos_tokens": 21569
+            },
+            {
+              "hop": 13,
+              "candidates": 512,
+              "accepted": 507,
+              "supervised_node_and_eos_tokens": 22251
+            },
+            {
+              "hop": 14,
+              "candidates": 512,
+              "accepted": 512,
+              "supervised_node_and_eos_tokens": 23361
+            },
+            {
+              "hop": 15,
+              "candidates": 512,
+              "accepted": 512,
+              "supervised_node_and_eos_tokens": 24218
+            },
+            {
+              "hop": 16,
+              "candidates": 512,
+              "accepted": 510,
+              "supervised_node_and_eos_tokens": 25096
+            },
+            {
+              "hop": 17,
+              "candidates": 512,
+              "accepted": 511,
+              "supervised_node_and_eos_tokens": 26205
+            },
+            {
+              "hop": 18,
+              "candidates": 512,
+              "accepted": 512,
+              "supervised_node_and_eos_tokens": 27300
+            },
+            {
+              "hop": 19,
+              "candidates": 512,
+              "accepted": 510,
+              "supervised_node_and_eos_tokens": 28265
+            },
+            {
+              "hop": 20,
+              "candidates": 512,
+              "accepted": 510,
+              "supervised_node_and_eos_tokens": 29134
+            },
+            {
+              "hop": 21,
+              "candidates": 512,
+              "accepted": 512,
+              "supervised_node_and_eos_tokens": 29912
+            },
+            {
+              "hop": 22,
+              "candidates": 512,
+              "accepted": 512,
+              "supervised_node_and_eos_tokens": 31065
+            },
+            {
+              "hop": 23,
+              "candidates": 512,
+              "accepted": 512,
+              "supervised_node_and_eos_tokens": 32072
+            },
+            {
+              "hop": 24,
+              "candidates": 512,
+              "accepted": 512,
+              "supervised_node_and_eos_tokens": 33042
+            },
+            {
+              "hop": 25,
+              "candidates": 512,
+              "accepted": 512,
+              "supervised_node_and_eos_tokens": 34005
+            },
+            {
+              "hop": 26,
+              "candidates": 512,
+              "accepted": 512,
+              "supervised_node_and_eos_tokens": 34809
+            },
+            {
+              "hop": 27,
+              "candidates": 512,
+              "accepted": 512,
+              "supervised_node_and_eos_tokens": 35686
+            }
+          ]
+        }
+      }
+    },
+    "frozen": {
+      "accepted": 4666,
+      "candidates": 27648,
+      "accept_rate": 0.1687644675925926,
+      "supervised_node_and_eos_tokens": 1186346,
+      "by_seed": {
+        "41": {
+          "accepted": 1134,
+          "candidates": 9216,
+          "supervised_node_and_eos_tokens": 382752,
+          "rounds": [
+            {
+              "hop": 10,
+              "candidates": 512,
+              "accepted": 492,
+              "supervised_node_and_eos_tokens": 19801
+            },
+            {
+              "hop": 11,
+              "candidates": 512,
+              "accepted": 374,
+              "supervised_node_and_eos_tokens": 20539
+            },
+            {
+              "hop": 12,
+              "candidates": 512,
+              "accepted": 179,
+              "supervised_node_and_eos_tokens": 21339
+            },
+            {
+              "hop": 13,
+              "candidates": 512,
+              "accepted": 61,
+              "supervised_node_and_eos_tokens": 22277
+            },
+            {
+              "hop": 14,
+              "candidates": 512,
+              "accepted": 23,
+              "supervised_node_and_eos_tokens": 22971
+            },
+            {
+              "hop": 15,
+              "candidates": 512,
+              "accepted": 5,
+              "supervised_node_and_eos_tokens": 23577
+            },
+            {
+              "hop": 16,
+              "candidates": 512,
+              "accepted": 0,
+              "supervised_node_and_eos_tokens": 21065
+            },
+            {
+              "hop": 17,
+              "candidates": 512,
+              "accepted": 0,
+              "supervised_node_and_eos_tokens": 21029
+            },
+            {
+              "hop": 18,
+              "candidates": 512,
+              "accepted": 0,
+              "supervised_node_and_eos_tokens": 20899
+            },
+            {
+              "hop": 19,
+              "candidates": 512,
+              "accepted": 0,
+              "supervised_node_and_eos_tokens": 20995
+            },
+            {
+              "hop": 20,
+              "candidates": 512,
+              "accepted": 0,
+              "supervised_node_and_eos_tokens": 21051
+            },
+            {
+              "hop": 21,
+              "candidates": 512,
+              "accepted": 0,
+              "supervised_node_and_eos_tokens": 21004
+            },
+            {
+              "hop": 22,
+              "candidates": 512,
+              "accepted": 0,
+              "supervised_node_and_eos_tokens": 20984
+            },
+            {
+              "hop": 23,
+              "candidates": 512,
+              "accepted": 0,
+              "supervised_node_and_eos_tokens": 21050
+            },
+            {
+              "hop": 24,
+              "candidates": 512,
+              "accepted": 0,
+              "supervised_node_and_eos_tokens": 21041
+            },
+            {
+              "hop": 25,
+              "candidates": 512,
+              "accepted": 0,
+              "supervised_node_and_eos_tokens": 21039
+            },
+            {
+              "hop": 26,
+              "candidates": 512,
+              "accepted": 0,
+              "supervised_node_and_eos_tokens": 21036
+            },
+            {
+              "hop": 27,
+              "candidates": 512,
+              "accepted": 0,
+              "supervised_node_and_eos_tokens": 21055
+            }
+          ]
+        },
+        "42": {
+          "accepted": 1521,
+          "candidates": 9216,
+          "supervised_node_and_eos_tokens": 390699,
+          "rounds": [
+            {
+              "hop": 10,
+              "candidates": 512,
+              "accepted": 508,
+              "supervised_node_and_eos_tokens": 19760
+            },
+            {
+              "hop": 11,
+              "candidates": 512,
+              "accepted": 466,
+              "supervised_node_and_eos_tokens": 20396
+            },
+            {
+              "hop": 12,
+              "candidates": 512,
+              "accepted": 339,
+              "supervised_node_and_eos_tokens": 21452
+            },
+            {
+              "hop": 13,
+              "candidates": 512,
+              "accepted": 152,
+              "supervised_node_and_eos_tokens": 22358
+            },
+            {
+              "hop": 14,
+              "candidates": 512,
+              "accepted": 50,
+              "supervised_node_and_eos_tokens": 23142
+            },
+            {
+              "hop": 15,
+              "candidates": 512,
+              "accepted": 5,
+              "supervised_node_and_eos_tokens": 23858
+            },
+            {
+              "hop": 16,
+              "candidates": 512,
+              "accepted": 1,
+              "supervised_node_and_eos_tokens": 24450
+            },
+            {
+              "hop": 17,
+              "candidates": 512,
+              "accepted": 0,
+              "supervised_node_and_eos_tokens": 21343
+            },
+            {
+              "hop": 18,
+              "candidates": 512,
+              "accepted": 0,
+              "supervised_node_and_eos_tokens": 21377
+            },
+            {
+              "hop": 19,
+              "candidates": 512,
+              "accepted": 0,
+              "supervised_node_and_eos_tokens": 21376
+            },
+            {
+              "hop": 20,
+              "candidates": 512,
+              "accepted": 0,
+              "supervised_node_and_eos_tokens": 21369
+            },
+            {
+              "hop": 21,
+              "candidates": 512,
+              "accepted": 0,
+              "supervised_node_and_eos_tokens": 21431
+            },
+            {
+              "hop": 22,
+              "candidates": 512,
+              "accepted": 0,
+              "supervised_node_and_eos_tokens": 21366
+            },
+            {
+              "hop": 23,
+              "candidates": 512,
+              "accepted": 0,
+              "supervised_node_and_eos_tokens": 21408
+            },
+            {
+              "hop": 24,
+              "candidates": 512,
+              "accepted": 0,
+              "supervised_node_and_eos_tokens": 21484
+            },
+            {
+              "hop": 25,
+              "candidates": 512,
+              "accepted": 0,
+              "supervised_node_and_eos_tokens": 21402
+            },
+            {
+              "hop": 26,
+              "candidates": 512,
+              "accepted": 0,
+              "supervised_node_and_eos_tokens": 21325
+            },
+            {
+              "hop": 27,
+              "candidates": 512,
+              "accepted": 0,
+              "supervised_node_and_eos_tokens": 21402
+            }
+          ]
+        },
+        "43": {
+          "accepted": 2011,
+          "candidates": 9216,
+          "supervised_node_and_eos_tokens": 412895,
+          "rounds": [
+            {
+              "hop": 10,
+              "candidates": 512,
+              "accepted": 498,
+              "supervised_node_and_eos_tokens": 19780
+            },
+            {
+              "hop": 11,
+              "candidates": 512,
+              "accepted": 465,
+              "supervised_node_and_eos_tokens": 20470
+            },
+            {
+              "hop": 12,
+              "candidates": 512,
+              "accepted": 385,
+              "supervised_node_and_eos_tokens": 21556
+            },
+            {
+              "hop": 13,
+              "candidates": 512,
+              "accepted": 282,
+              "supervised_node_and_eos_tokens": 22194
+            },
+            {
+              "hop": 14,
+              "candidates": 512,
+              "accepted": 182,
+              "supervised_node_and_eos_tokens": 23208
+            },
+            {
+              "hop": 15,
+              "candidates": 512,
+              "accepted": 107,
+              "supervised_node_and_eos_tokens": 23924
+            },
+            {
+              "hop": 16,
+              "candidates": 512,
+              "accepted": 57,
+              "supervised_node_and_eos_tokens": 24610
+            },
+            {
+              "hop": 17,
+              "candidates": 512,
+              "accepted": 25,
+              "supervised_node_and_eos_tokens": 25467
+            },
+            {
+              "hop": 18,
+              "candidates": 512,
+              "accepted": 8,
+              "supervised_node_and_eos_tokens": 26257
+            },
+            {
+              "hop": 19,
+              "candidates": 512,
+              "accepted": 2,
+              "supervised_node_and_eos_tokens": 26941
+            },
+            {
+              "hop": 20,
+              "candidates": 512,
+              "accepted": 0,
+              "supervised_node_and_eos_tokens": 22303
+            },
+            {
+              "hop": 21,
+              "candidates": 512,
+              "accepted": 0,
+              "supervised_node_and_eos_tokens": 22243
+            },
+            {
+              "hop": 22,
+              "candidates": 512,
+              "accepted": 0,
+              "supervised_node_and_eos_tokens": 22273
+            },
+            {
+              "hop": 23,
+              "candidates": 512,
+              "accepted": 0,
+              "supervised_node_and_eos_tokens": 22406
+            },
+            {
+              "hop": 24,
+              "candidates": 512,
+              "accepted": 0,
+              "supervised_node_and_eos_tokens": 22398
+            },
+            {
+              "hop": 25,
+              "candidates": 512,
+              "accepted": 0,
+              "supervised_node_and_eos_tokens": 22336
+            },
+            {
+              "hop": 26,
+              "candidates": 512,
+              "accepted": 0,
+              "supervised_node_and_eos_tokens": 22354
+            },
+            {
+              "hop": 27,
+              "candidates": 512,
+              "accepted": 0,
+              "supervised_node_and_eos_tokens": 22175
+            }
+          ]
+        }
+      }
+    }
+  }
+}

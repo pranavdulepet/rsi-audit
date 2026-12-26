@@ -29,12 +29,18 @@ def godel_metrics(data_dir: Path = DATA_DIR) -> dict:
     paper = _load("godel_fig4.json", data_dir)
     row0 = paper["rows"][0]
     hi0 = sorted(range(3), key=lambda i: row0["unchanged"][i])[2]
+    tied_hi0 = sorted(range(3), key=lambda i: row0["unchanged"][i])[1]
     example = {
         "model": row0["model"],
         "task": row0["task"],
         "original": row0["initial"][hi0] * 100.0,
         "evolved": row0["selected"][hi0] * 100.0,
         "no_edit": row0["unchanged"][hi0] * 100.0,
+        "other_tied": {
+            "original": row0["initial"][tied_hi0] * 100.0,
+            "evolved": row0["selected"][tied_hi0] * 100.0,
+            "no_edit": row0["unchanged"][tied_hi0] * 100.0,
+        },
     }
 
     by_tol = {}
@@ -87,6 +93,7 @@ def godel_metrics(data_dir: Path = DATA_DIR) -> dict:
 
 def frontier_metrics(data_dir: Path = DATA_DIR) -> dict:
     glass = _load("glass_editor.json", data_dir)
+    glass_val = _load("glass_validation.json", data_dir)
     finscope = _load("finscope_transfer.json", data_dir)
     w_astra = _load("writing_astra.json", data_dir)
     w_qwen = _load("writing_qwen.json", data_dir)
@@ -105,6 +112,17 @@ def frontier_metrics(data_dir: Path = DATA_DIR) -> dict:
             k: (glass[split]["selected"]["astra"]["random"] if k == "random-kept"
                 else glass[split]["raw"][k])["utilization"]
             for k, _ in glass_methods
+        }
+        for split in ("B", "X")
+    }
+    glass_val_means = {
+        k: sum(v["utility"] for v in entries.values()) / len(entries) * 100.0
+        for k, entries in glass_val.items()
+    }
+    glass_qwen_test = {
+        split: {
+            "raw_revised": glass[split]["raw"]["qwen-revised"]["utilization"],
+            "deployed_revised": glass[split]["selected"]["qwen"]["revised"]["utilization"],
         }
         for split in ("B", "X")
     }
@@ -148,6 +166,8 @@ def frontier_metrics(data_dir: Path = DATA_DIR) -> dict:
     return {
         "glass_methods": glass_methods,
         "glass": glass_table,
+        "glass_val": glass_val_means,
+        "glass_qwen": glass_qwen_test,
         "finscope": finscope_table,
         "writing": writing_table,
     }
@@ -167,7 +187,15 @@ SWEEP_KEYS = (
 
 def bitext_metrics(data_dir: Path = DATA_DIR) -> dict:
     rep = _load("bitext_replication.json", data_dir)
-    out = {}
+    weights = _load("bitext_weights.json", data_dir)
+    out = {
+        "weights": {
+            "hard_updated": weights["hard_rivals"]["updated_mean"],
+            "hard_interrupted": weights["hard_rivals"]["interrupted_mean"],
+            "random_updated": weights["random_rivals"]["updated_mean"],
+            "random_interrupted": weights["random_rivals"]["interrupted_mean"],
+        }
+    }
     for task in ("tatoeba", "flores"):
         eff = rep[task]["effects"]
         sweep = {
@@ -180,6 +208,7 @@ def bitext_metrics(data_dir: Path = DATA_DIR) -> dict:
         out[task] = {
             "hard_mean": eff["policy"]["all"],
             "rand_mean": eff["rand"]["all"],
+            "zero_mean": eff["zero"]["all"],
             "hard_by_lang": eff["policy"]["by_language"],
             "rand_by_lang": eff["rand"]["by_language"],
             "sweep": sweep,
@@ -193,6 +222,8 @@ def compression_metrics(data_dir: Path = DATA_DIR) -> dict:
     qwen_p = res["qwen"]["results"]["unique"]["policies"]
 
     explore = {}
+    states = {}
+    slots = {}
     for model in ("neon", "qwen"):
         ex = _load(f"compression_{model}_explore.json", data_dir)
         arms = ex["arms"]
@@ -207,6 +238,13 @@ def compression_metrics(data_dir: Path = DATA_DIR) -> dict:
             "teacher_excess": r_excess,
             "simple_excess": s_excess,
         }
+        tr = np.array(ex["training"])
+        states[model] = {
+            "r0_mean": float(tr[:, 0, 2].mean()),
+            "r12_mean": float(tr[:, 12, 2].mean()),
+        }
+        recipe = json.loads(_load(f"compression_{model}_recipe.json", data_dir)["reply"])
+        slots[model] = float(recipe["exploration"])
 
     return {
         "random_repairs_bpb": neon_p["random"]["mean"],
@@ -216,6 +254,8 @@ def compression_metrics(data_dir: Path = DATA_DIR) -> dict:
         "gemini_r_student_bpb": neon_p["child_R"]["mean"],
         "qwen_r_student_bpb": qwen_p["child_R"]["mean"],
         "explore": explore,
+        "states": states,
+        "recipe_exploration": slots,
     }
 
 
@@ -246,6 +286,8 @@ def runlength_metrics(data_dir: Path = DATA_DIR) -> dict:
 def maze_metrics(data_dir: Path = DATA_DIR) -> dict:
     counts = _load("maze_official_counts.json", data_dir)
     parity = _load("maze_parity.json", data_dir)
+    parity_parents = _load("maze_parity_by_parent.json", data_dir)
+    yields = _load("maze_training_yields.json", data_dir)
     cover = _load("maze_cover.json", data_dir)
     transfer = _load("maze_cover_transfer.json", data_dir)
     blind = _load("maze_blind_repair.json", data_dir)
@@ -302,6 +344,14 @@ def maze_metrics(data_dir: Path = DATA_DIR) -> dict:
         "n_extrap": n_extrap,
         "totals": totals,
         "extrap": extrap,
+        "yields": {
+            arm: {
+                "accepted": yields["arms"][arm]["accepted"],
+                "candidates": yields["arms"][arm]["candidates"],
+                "rate_pct": yields["arms"][arm]["accept_rate"] * 100.0,
+            }
+            for arm in ("refreshed", "frozen")
+        },
         "parity": {
             "off_even": parity["off_even"]["hits"],
             "off_odd": parity["off_odd"]["hits"],
@@ -311,6 +361,10 @@ def maze_metrics(data_dir: Path = DATA_DIR) -> dict:
             "six_odd": parity["six_one_odd"]["hits"],
             "n": parity["off_even"]["n"],
         },
+        "new_parents_odd": sorted(
+            parity_parents["hits"][p]["six_one_odd"]
+            for p in (str(i) for i in range(501, 509))
+        ),
         "cover": cover_panels,
         "blind_learned_primary": blind_learned_primary,
         "blind_uniform_primary": blind_uniform_primary,
