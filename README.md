@@ -1,6 +1,6 @@
 # rsi-audit
 
-Companion results for *Would You Ship the Winning Edit?* This repository contains saved scores and summaries, five figures, an offline viewer and checks for selected claims. It does not include the full training and evaluation pipelines or the individual model calls.
+Companion results for [Would You Ship the Winning Edit?](BLOG.md). This repository contains saved scores and summaries, five figures, an offline viewer and checks for selected claims. It does not include the full training and evaluation pipelines or the individual model calls.
 
 [Download the repository](https://github.com/pranavdulepet/rsi-audit/archive/refs/heads/main.zip), extract it and open `interactive/index.html` in a browser. The viewer works offline.
 
